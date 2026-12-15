@@ -299,17 +299,18 @@
   /* 通关星星 */
   .spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:65;}
 </style>
-<link rel="stylesheet" href="../shared/sushiro-theme.css">
+<link rel="stylesheet" href="../shared/sushiro-theme.css?v=2">
 </head>
 <body class="sr-hcx">
 <div id="phone">
+  <header class="sr-header"><span class="sr-logo"><img src="../shared/logo.png" alt="Sushiro 壽司郎"></span><span class="sr-tag">壽司郎小遊戲</span></header>
   <!-- 顶部 -->
   <div id="topBar">
-    <div class="topPill" id="levelPill"><span class="ico">🎯</span><span id="levelTxt">Level 1</span></div>
+    <div class="topPill" id="levelPill"><span class="ico">🎯</span><span id="levelTxt">第 1 關</span></div>
     <div class="topPill"><span class="ico">🍣</span><span id="leftTxt">0</span></div>
     <div class="spacer"></div>
-    <button class="iconbtn" id="btnSound" title="Sound">🔊</button>
-    <button class="iconbtn" id="btnRestart" title="Restart">↻</button>
+    <button class="iconbtn" id="btnSound" title="音效">🔊</button>
+    <button class="iconbtn" id="btnRestart" title="重新開始">↻</button>
   </div>
 
   <!-- 秤装饰 -->
@@ -340,9 +341,9 @@
   <div id="trayWrap">
     <div id="tray"></div>
     <div id="tools">
-      <button class="tool" id="toolUndo"><span class="icon">↩</span>Undo<span class="badge" id="undoCount">1</span></button>
-      <button class="tool" id="toolShuffle"><span class="icon">🧲</span>Match<span class="badge" id="shuffleCount">1</span></button>
-      <button class="tool" id="toolAdd"><span class="icon">🌀</span>Shuffle<span class="badge" id="addCount">1</span></button>
+      <button class="tool" id="toolUndo"><span class="icon">↩</span>撤回<span class="badge" id="undoCount">1</span></button>
+      <button class="tool" id="toolShuffle"><span class="icon">🧲</span>配對<span class="badge" id="shuffleCount">1</span></button>
+      <button class="tool" id="toolAdd"><span class="icon">🌀</span>洗牌<span class="badge" id="addCount">1</span></button>
     </div>
   </div>
 
@@ -352,10 +353,10 @@
   <div class="overlay show" id="start">
     <div class="panel">
       <svg class="gooseBig" viewBox="0 0 100 100" id="startGoose"></svg>
-      <div class="title">SUSHIRO</div>
-      <div class="subtitle">Today's final challenge: catch the sushi</div>
-      <p>Tap the top sushi to collect it into the tray below.<br>Match 3 of a kind to clear them — fill the tray and you lose!</p>
-      <button class="btn" id="btnStart">Play Now</button>
+      <div class="title">Catch the Sushi</div>
+      <div class="subtitle">寫實版 · 三個一樣就消除</div>
+      <p>點最上層的壽司放進下方托盤，<br>湊齊 3 個一樣就會消除；托盤塞滿就輸了。</p>
+      <button class="btn" id="btnStart">開始遊戲</button>
     </div>
   </div>
 
@@ -363,14 +364,14 @@
   <div class="overlay" id="lose">
     <div class="panel">
       <svg class="gooseBig" viewBox="0 0 100 100" id="loseGoose"></svg>
-      <h2>Tray Full!</h2>
-      <p id="loseTip">The sushi piled up. Give it another try!</p>
+      <h2>托盤滿了！</h2>
+      <p id="loseTip">壽司堆太多了，再試一次吧！</p>
       <div class="statRow">
-        <div class="stat">Remaining<b id="loseLeft">0</b></div>
-        <div class="stat">Cleared<b id="loseCleared">0</b></div>
+        <div class="stat">剩餘<b id="loseLeft">0</b></div>
+        <div class="stat">已消除<b id="loseCleared">0</b></div>
       </div>
-      <button class="btn" id="btnRetry">Try Again</button>
-      <button class="btn ghost" id="btnHomeLose">Home</button>
+      <button class="btn" id="btnRetry">再玩一次</button>
+      <button class="btn ghost" id="btnHomeLose">回到開始</button>
     </div>
   </div>
 
@@ -378,14 +379,14 @@
   <div class="overlay" id="win">
     <div class="panel">
       <svg class="gooseBig" viewBox="0 0 100 100" id="winGoose"></svg>
-      <h2>You Win!</h2>
-      <p id="winTip">You caught all the sushi. Amazing!</p>
+      <h2>過關！</h2>
+      <p id="winTip">壽司全部收完，太厲害了！</p>
       <div class="statRow">
-        <div class="stat">Level<b id="winLevel">1</b></div>
-        <div class="stat">Time<b id="winTime">0s</b></div>
+        <div class="stat">關卡<b id="winLevel">1</b></div>
+        <div class="stat">用時<b id="winTime">0s</b></div>
       </div>
-      <button class="btn" id="btnNext">Next Level</button>
-      <button class="btn ghost" id="btnHomeWin">Home</button>
+      <button class="btn" id="btnNext">下一關</button>
+      <button class="btn ghost" id="btnHomeWin">回到開始</button>
     </div>
   </div>
 </div>
@@ -991,7 +992,7 @@ function onCardTap(card){
     return;
   }
   if (Game.tray.length >= Game.slotMax){
-    toast('Tray is full!');
+    toast('托盤滿了！');
     return;
   }
 
@@ -1116,7 +1117,7 @@ function updateHUD(){
   const onBoard = Game.cards.filter(c=>!c.inTray).length;
   const left = onBoard + Game.tray.length;
   document.getElementById('leftTxt').textContent = left;
-  document.getElementById('levelTxt').textContent = 'Level '+Game.level;
+  document.getElementById('levelTxt').textContent = '第 '+Game.level+' 關';
   // 工具
   document.getElementById('undoCount').textContent = Game.tools.undo;
   document.getElementById('shuffleCount').textContent = Game.tools.shuffle;
@@ -1200,8 +1201,8 @@ function toast(msg){
 /* 移出：把槽位里最后一张放回棋盘 */
 document.getElementById('toolUndo').addEventListener('click', ()=>{
   if (Game.busy) return;
-  if (Game.tools.undo<=0){ toast('No more undos'); return; }
-  if (Game.tray.length===0){ toast('No sushi in the tray'); return; }
+  if (Game.tools.undo<=0){ toast('撤回已用完'); return; }
+  if (Game.tray.length===0){ toast('托盤裡沒有壽司'); return; }
   const card = Game.tray.pop();
   Game.tools.undo--;
   card.inTray = false;
@@ -1212,18 +1213,18 @@ document.getElementById('toolUndo').addEventListener('click', ()=>{
   renderBoard();
   updateHUD();
   Sound.tap();
-  toast('Sushi moved back');
+  toast('已撤回一步');
 });
 
 /* 凑齐：直接消掉一组同类型（3 张） */
 document.getElementById('toolShuffle').addEventListener('click', ()=>{
   if (Game.busy) return;
-  if (Game.tools.shuffle<=0){ toast('No more matches'); return; }
+  if (Game.tools.shuffle<=0){ toast('配對已用完'); return; }
   const remain = Game.cards.filter(c=>!c.removed && !c.inTray);
   const byType = {};
   remain.forEach(c=>{ (byType[c.type.id]=byType[c.type.id]||[]).push(c); });
   const groups = Object.values(byType).filter(a=>a.length>=3);
-  if (!groups.length){ toast('No sushi to match'); return; }
+  if (!groups.length){ toast('沒有可配對的壽司'); return; }
   groups.sort((a,b)=>b.length-a.length);
   const victims = groups[0].slice(0,3);
   Game.tools.shuffle--;
@@ -1238,15 +1239,15 @@ document.getElementById('toolShuffle').addEventListener('click', ()=>{
     Game.busy = false;
     checkEnd();
   }, 120);
-  toast('Matched a set!');
+  toast('配對成功！');
 });
 
 /* 打乱：重排棋盘上剩余寿司的位置 */
 document.getElementById('toolAdd').addEventListener('click', ()=>{
   if (Game.busy) return;
-  if (Game.tools.add<=0){ toast('No more shuffles'); return; }
+  if (Game.tools.add<=0){ toast('洗牌已用完'); return; }
   const remain = Game.cards.filter(c=>!c.removed && !c.inTray);
-  if (remain.length < 2){ toast('Nothing to shuffle'); return; }
+  if (remain.length < 2){ toast('沒有可洗的牌'); return; }
   Game.tools.add--;
   const slots = remain.map(c=>({x:c.x, y:c.y, layer:c.layer}));
   shuffleArr(slots);
@@ -1255,7 +1256,7 @@ document.getElementById('toolAdd').addEventListener('click', ()=>{
   updateLockState();
   updateHUD();
   Sound.tap();
-  toast('Board shuffled');
+  toast('已洗牌');
 });
 
 /* =========================================================
@@ -1302,12 +1303,12 @@ document.getElementById('btnHomeWin').addEventListener('click', ()=>{
   document.getElementById('start').classList.add('show');
 });
 document.getElementById('btnRestart').addEventListener('click', ()=>{
-  if (Game.level && Game.cards.length){ startLevel(Game.level); toast('Level restarted'); }
+  if (Game.level && Game.cards.length){ startLevel(Game.level); toast('本關重新開始'); }
 });
 document.getElementById('btnSound').addEventListener('click', (e)=>{
   const on = Sound.toggle(!Sound.on);
   e.currentTarget.textContent = on?'🔊':'🔇';
-  toast(on?'Sound on':'Sound off');
+  toast(on?'音效開':'音效關');
 });
 
 // 窗口尺寸变化

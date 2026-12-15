@@ -503,7 +503,7 @@
       <div class="container">
         ${single ? '<span class="brand-link">' : '<a class="brand-link" href="index.html" data-i18n-attr="aria-label:nav.homeAria">'}
           <span class="asset" data-asset="logo"></span>
-          <span class="brand-tag" data-i18n="brand.tag"></span>
+          ${single ? '' : '<span class="brand-tag" data-i18n="brand.tag"></span>'}
         ${single ? '</span>' : '</a>'}
         <div class="header-actions">
           ${single ? '<span class="points-pill">' : '<a class="points-pill" href="my-plates.html" data-i18n-attr="aria-label:header.pointsAria;title:header.pointsAria">'}
