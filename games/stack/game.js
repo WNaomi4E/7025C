@@ -628,7 +628,7 @@
         ? t(total >= WHEEL_COST ? 'scoreHintClearMore' : 'scoreHintClear')
         : t('scoreHint', { n: short });
     }
-    el.scoreHint.textContent = hint;
+    el.scoreHint.textContent = '';   // 积分转盘已去掉,不再显示抽奖提示
   }
   // 下一次抽奖需要的总积分(50、100、150……)
   const spinGoal = (pts) => (Math.floor(pts / WHEEL_COST) + 1) * WHEEL_COST;
@@ -639,7 +639,7 @@
     if (!n) return;
     const before = Math.floor((Profile.points + S.awarded) / WHEEL_COST);
     S.awarded += n;
-    if (Math.floor((Profile.points + S.awarded) / WHEEL_COST) > before && S.inGame) toast(t('spinReady'));
+    // 积分转盘已去掉,不再提示「可以抽奖」
   }
 
   function buildProps() {
@@ -771,7 +771,7 @@
       body: `<p>${escapeHTML(t('resetBody'))}</p>`,
       buttons: [
         { label: t('resetYes'), cls: 'btn-primary', onClick: resetAll },
-        { label: t('resetNo'), onClick: closeModal }
+        { label: t('resetNo'), onClick: S.inGame ? openPause : closeModal }
       ]
     }));
   }
@@ -784,6 +784,7 @@
     closeModal();
     el.btnContinue.hidden = true;
     renderStartInfo();
+    startLevel(0);
     toast(t('resetDone'));
   }
 
@@ -1149,21 +1150,23 @@
     return `<div class="plate-legend">${PLATES.map((p) => `<span>${dotHTML(p)}${escapeHTML(plateName(p))}</span>`).join('')}</div>`;
   }
 
-  function openRules() {
+  function openRules(onBack) {
     openModal(() => ({
       title: t('rulesTitle'),
       body: `<ul class="rules-list">${t('rulesList').map((li) => `<li>${escapeHTML(li)}</li>`).join('')}</ul>` + plateLegendHTML(),
-      buttons: [{ label: t('gotIt'), cls: 'btn-primary', onClick: closeModal }]
+      buttons: [{ label: t('gotIt'), cls: 'btn-primary', onClick: onBack || closeModal }]
     }));
   }
 
   function openPause() {
     openModal(() => ({
       title: t('pauseTitle'),
+      // 原本开始页上的功能(积分、转盘、玩法、奖品、重置)都放在这里
       buttons: [
         { label: t('resume'), cls: 'btn-primary', onClick: closeModal },
         { label: t('restart'), cls: 'btn-secondary', onClick: () => startLevel(S.levelIndex) },
-        { label: t('home'), onClick: goHome }
+        { label: t('rules'), onClick: () => openRules(openPause) },
+        { label: t('reset'), onClick: openResetConfirm }
       ]
     }));
   }
@@ -1178,7 +1181,6 @@
       const buttons = [];
       buttons.push({ label: t('retry'), cls: 'btn-primary', onClick: () => startLevel(S.levelIndex) });
       if (canRescue) buttons.push({ label: t('rescue'), onClick: () => { closeModal(); flashProps(); } });
-      buttons.push({ label: t('home'), onClick: goHome });
       return {
         title: t('failTitle'),
         body: hasTiers
@@ -1204,9 +1206,6 @@
       const buttons = [isLast
         ? { label: t('playAgain'), cls: 'btn-primary', onClick: () => startLevel(S.levelIndex) }
         : { label: t('nextLevel'), cls: 'btn-primary', onClick: () => startLevel(S.levelIndex + 1) }];
-      const spins = Math.floor(Profile.points / WHEEL_COST);
-      if (spins > 0) buttons.push({ label: t('wheelGo', { n: spins }), onClick: () => openWheel(openWinModal) });
-      buttons.push({ label: t('home'), onClick: goHome });
       return {
         title: t('winTitle'),
         body: (S.levelIndex === 0 ? `<div class="win-points"><span class="pts-badge">${escapeHTML(t('winNextScore'))}</span></div>` : '') +
@@ -1617,6 +1616,10 @@
     document.addEventListener('visibilitychange', () => {
       if (document.hidden && S.inGame && !S.busy) saveGame();
     });
+
+    // 没有开始页:打开就直接进游戏(有存档就接着玩,第一关通关过就从第二关开始)
+    if (!(Store.get(STORAGE_KEYS.save) && loadGame())) startLevel(Profile.progress.cleared[0] ? 1 : 0);
+    else { enterGame(); if (S.conveyor.length >= S.capacity) checkStuck(); }
   }
 
   init();
