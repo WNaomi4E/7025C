@@ -147,6 +147,7 @@ const GAMES = [
   {id:'carousel',name:'迴轉抓壽司', en:'Carousel Catch', desc:'看準顧客想吃的，從輸送帶抓對那盤。', enDesc:'Grab the plate customers want off the conveyor belt.', icon:'迴', c1:'#4A90A4', c2:'#2E6B7C', tag:'反應/Reflex', drop:['握壽司'], base:150, src:'games/sushiro-play/index.html#catch', img:'assets/sushi/u4.jpg'},
   {id:'kitchen',name:'壽司小廚房', en:'Sushi Kitchen', desc:'當個板前，按訂單捏出壽司。', enDesc:'Be the chef — make sushi to fulfil orders.', icon:'廚', c1:'#7C6BB0', c2:'#58498A', tag:'經營/Chef', drop:['熟食','甜品'], base:140, src:'games/sushiro-play/index.html#kitchen', img:'assets/sushi/s4.jpg'},
   {id:'checkout',name:'疊盤子結帳', en:'Plate Checkout', desc:'算對客人吃掉的盤子，準時結帳。', enDesc:'Count the plates and check out correctly.', icon:'帳', c1:'#3F8A6B', c2:'#276A4E', tag:'心算/Math', dropPlate:['gold','black'], base:140, src:'games/sushiro-play/index.html#checkout', img:'assets/sushi/u6.jpg'},
+  {id:'sushi-hop', name:'壽司跳一跳', en:'Sushi Plate Hop', desc:'按住蓄力，鬆手跳到下一個餐盤。', enDesc:'Hold to charge and release to hop to the next plate.', icon:'跳', c1:'#D98C3F', c2:'#A96528', tag:'時機/Timing', drop:['握壽司'], base:150, src:'https://huangchenxi202409-byte.github.io/Ctrl-AI.MSMK7025C.github.io/sushi-hop/', img:'assets/sushi/s7.jpg'},
   {id:'master', name:'一日店長', en:'Sushi Master', desc:'捏一貫好壽司，招待今天的客人。', enDesc:'Make great sushi and serve today’s guests.', icon:'店', c1:'#B81D23', c2:'#8E1519', tag:'經營/Manage', drop:['熟食','甜品'], base:150, src:'games/sushi-master/index.html', img:'assets/sushi/s7.jpg'},
 ];
 
