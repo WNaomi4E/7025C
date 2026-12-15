@@ -234,8 +234,11 @@
     *{transition-duration:.01ms !important;animation-duration:.01ms !important;}
   }
 </style>
+<link rel="stylesheet" href="../_shared/sushiro-theme.css">
 </head>
-<body>
+<body class="sr-merge">
+<header class="sr-header"><span class="sr-logo"><img src="../_shared/logo.png" alt="Sushiro 壽司郎"></span><span class="sr-tag">壽司郎小遊戲</span></header>
+
 <div class="app">
 
   <div class="top">
@@ -850,15 +853,15 @@
      ========================================================= */
   function drawBg() {
     var bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, '#FFFDF9');
-    bg.addColorStop(1, '#FFF1E0');
+    bg.addColorStop(0, '#FFF6E6');
+    bg.addColorStop(1, '#FFE9C7');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
     /* 淡淡的纸点 */
     ctx.save();
     ctx.globalAlpha = 0.5;
-    ctx.fillStyle = 'rgba(196,158,120,.16)';
+    ctx.fillStyle = 'rgba(91,58,41,.22)';
     for (var y = 20; y < H; y += 34) {
       for (var x = (y / 34) % 2 ? 17 : 34; x < W; x += 34) {
         ctx.beginPath();

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>畫風統一 · 試做對比</title>
+<style>
+body{margin:0;background:#E9E2D9;font-family:"PingFang HK","Noto Sans TC",system-ui,sans-serif;color:#2b1d16}
+h1{margin:0;padding:18px 24px 4px;font-size:22px}
+p.lead{margin:0;padding:0 24px 14px;color:#7a6355;font-size:14px}
+.tabs{display:flex;gap:8px;padding:0 24px 16px;flex-wrap:wrap}
+.tabs button{border:3px solid #5b3a29;border-radius:999px;background:#fff;color:#5b3a29;font:inherit;font-weight:800;padding:6px 16px;cursor:pointer;box-shadow:0 3px 0 rgba(91,58,41,.3)}
+.tabs button.on{background:#e60012;color:#fff;box-shadow:0 3px 0 #b3000e}
+.row{display:flex;gap:28px;padding:0 24px 30px;flex-wrap:wrap}
+.col h2{margin:0 0 8px;font-size:15px}
+.col h2 small{font-weight:600;color:#7a6355;margin-left:6px}
+iframe{width:390px;height:760px;border:8px solid #241F1C;border-radius:30px;background:#fff;display:block}
+</style>
+</head>
+<body>
+<h1>畫風統一 · 試做對比</h1>
+<p class="lead">左邊是網站上現在的樣子，右邊是統一後的樣子。基準是「迴轉抓壽司」這一組：奶油底、棕色粗描邊、紅色膠囊按鈕、紅色頂欄＋壽司郎 logo。角色仍用官方「だっこずし」。</p>
+<div class="tabs" id="tabs"></div>
+<div class="row">
+  <div class="col"><h2>原本<small>（網站現況）</small></h2><iframe id="before"></iframe></div>
+  <div class="col"><h2>統一後<small>（試做）</small></h2><iframe id="after"></iframe></div>
+</div>
+<script>
+const LIVE='https://wnaomi4e.github.io/7025C/';
+const GAMES=[
+  ['合成大壽司','games/merge/index.html'],
+  ['芥末剛剛好','games/wasabi/index.html'],
+  ['壽司跳一跳','games/sushi-hop/index.html'],
+  ['迴轉抓壽司（基準）','games/sushiro-play/catch.html'],
+];
+const tabs=document.getElementById('tabs');
+function show(i){
+  [...tabs.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+  document.getElementById('before').src=LIVE+GAMES[i][1];
+  document.getElementById('after').src=GAMES[i][1];
+}
+GAMES.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>show(i);tabs.appendChild(b);});
+show(0);
+</script>
+</body>
+</html>
