@@ -30,6 +30,7 @@ const I18N = {
     'games.disclaimer':'以下為同事已完成的原版小遊戲，玩法完整保留，計分依原遊戲規則',
     'game.back':'遊戲中心','game.claim':'完成 · 領取 Sushi Coins ›',
     'game.claimHint':'玩完原版遊戲後，返回領取獎勵與圖鑑收藏','game.best':'最佳',
+    'game.claimLocked':'🔒 玩完一局才能領取','game.claimLockedHint':'完成一局遊戲後，按鈕會自動解鎖','game.claimReady':'本局完成！可以領取獎勵與圖鑑收藏',
     'game.original':'原始遊戲','game.playNow':'開始遊戲',
     'board.title':'排行榜','board.sub':'今日誰最會「等」？','board.today':'今日積分','board.score':'遊戲成績',
     'board.disclaimer':'排行榜玩家為模擬數據，展示用','board.me':'（我）',
@@ -84,6 +85,7 @@ const I18N = {
     'games.disclaimer':'Original mini-games by the team — gameplay fully preserved, scoring per each game',
     'game.back':'Game Center','game.claim':'Done · Claim Sushi Coins ›',
     'game.claimHint':'Finish the original game, then come back to claim rewards & collection','game.best':'Best',
+    'game.claimLocked':'🔒 Finish a round to claim','game.claimLockedHint':'The button unlocks automatically after you finish one round','game.claimReady':'Round finished! Claim your rewards & collection',
     'game.original':'Original game','game.playNow':'Start game',
     'board.title':'Leaderboard','board.sub':'Who waits the best today?','board.today':'Today’s coins','board.score':'Game scores',
     'board.disclaimer':'Leaderboard players are simulated for display','board.me':' (me)',
@@ -132,6 +134,7 @@ function applyStaticI18n(){
   document.documentElement.lang = lang==='zh'?'zh-Hant':'en';
   document.getElementById('langLabel').textContent = lang==='zh'?'繁':'EN';
   document.querySelectorAll('[data-i18n]').forEach(el=>{ el.innerHTML = t(el.getAttribute('data-i18n')); });
+  if(typeof setClaimReady==='function') setClaimReady(claimReady);
 }
 
 /* ============================================================
@@ -144,9 +147,9 @@ const GAMES = [
   {id:'stack',  name:'壽司消消樂', en:'Sushi Stack', desc:'三張同款就消除，羊了个羊式challenge。', enDesc:'Match three identical tiles to clear them all.', icon:'消', c1:'#C0392B', c2:'#8E2B20', tag:'三消/Match', drop:['握壽司','卷物'], base:180, src:'games/stack/index.html', img:'assets/sushi/u1.jpg'},
   {id:'merge',  name:'合成大壽司', en:'Sushi Merge', desc:'相同食材碰撞升級，合成大拼盤。', enDesc:'Merge identical ingredients into a giant sushi platter.', icon:'合', c1:'#D98C3F', c2:'#A96528', tag:'合成/Merge', dropPlate:['gold','black'], base:160, src:'games/merge/index.html', img:'assets/sushi/u2.jpg'},
   {id:'catchplate',name:'Catch the Sushi', en:'Catch the Sushi', desc:'點壽司收進托盤，三盤同款就消除。', enDesc:'Click sushi into your tray — match three to clear.', icon:'盤', c1:'#2E7D5B', c2:'#1E5E42', tag:'三消/Match', drop:['握壽司','卷物'], base:160, src:'games/hcx-sushiro/index.html', img:'assets/sushi/u2.jpg'},
-  {id:'carousel',name:'迴轉抓壽司', en:'Carousel Catch', desc:'看準顧客想吃的，從輸送帶抓對那盤。', enDesc:'Grab the plate customers want off the conveyor belt.', icon:'迴', c1:'#4A90A4', c2:'#2E6B7C', tag:'反應/Reflex', drop:['握壽司'], base:150, src:'games/sushiro-play/index.html#catch', img:'assets/sushi/u4.jpg'},
-  {id:'kitchen',name:'壽司小廚房', en:'Sushi Kitchen', desc:'當個板前，按訂單捏出壽司。', enDesc:'Be the chef — make sushi to fulfil orders.', icon:'廚', c1:'#7C6BB0', c2:'#58498A', tag:'經營/Chef', drop:['熟食','甜品'], base:140, src:'games/sushiro-play/index.html#kitchen', img:'assets/sushi/s4.jpg'},
-  {id:'checkout',name:'疊盤子結帳', en:'Plate Checkout', desc:'算對客人吃掉的盤子，準時結帳。', enDesc:'Count the plates and check out correctly.', icon:'帳', c1:'#3F8A6B', c2:'#276A4E', tag:'心算/Math', dropPlate:['gold','black'], base:140, src:'games/sushiro-play/index.html#checkout', img:'assets/sushi/u6.jpg'},
+  {id:'carousel',name:'迴轉抓壽司', en:'Carousel Catch', desc:'看準顧客想吃的，從輸送帶抓對那盤。', enDesc:'Grab the plate customers want off the conveyor belt.', icon:'迴', c1:'#4A90A4', c2:'#2E6B7C', tag:'反應/Reflex', drop:['握壽司'], base:150, src:'games/sushiro-play/catch.html', img:'assets/sushi/u4.jpg'},
+  {id:'kitchen',name:'壽司小廚房', en:'Sushi Kitchen', desc:'當個板前，按訂單捏出壽司。', enDesc:'Be the chef — make sushi to fulfil orders.', icon:'廚', c1:'#7C6BB0', c2:'#58498A', tag:'經營/Chef', drop:['熟食','甜品'], base:140, src:'games/sushiro-play/kitchen.html', img:'assets/sushi/s4.jpg'},
+  {id:'checkout',name:'疊盤子結帳', en:'Plate Checkout', desc:'算對客人吃掉的盤子，準時結帳。', enDesc:'Count the plates and check out correctly.', icon:'帳', c1:'#3F8A6B', c2:'#276A4E', tag:'心算/Math', dropPlate:['gold','black'], base:140, src:'games/sushiro-play/checkout.html', img:'assets/sushi/u6.jpg'},
   {id:'sushi-hop', name:'壽司跳一跳', en:'Sushi Plate Hop', desc:'按住蓄力，鬆手跳到下一個餐盤。', enDesc:'Hold to charge and release to hop to the next plate.', icon:'跳', c1:'#D98C3F', c2:'#A96528', tag:'時機/Timing', drop:['握壽司'], base:150, src:'https://huangchenxi202409-byte.github.io/Ctrl-AI.MSMK7025C.github.io/sushi-hop/', img:'assets/sushi/s7.jpg'},
   {id:'master', name:'一日店長', en:'Sushi Master', desc:'捏一貫好壽司，招待今天的客人。', enDesc:'Make great sushi and serve today’s guests.', icon:'店', c1:'#B81D23', c2:'#8E1519', tag:'經營/Manage', drop:['熟食','甜品'], base:150, src:'games/sushi-master/index.html', img:'assets/sushi/s7.jpg'},
 ];
@@ -542,9 +545,35 @@ function openGame(id){
   frame.innerHTML=`<iframe src="${g.src}" title="${gname(g)}" allow="autoplay; fullscreen" loading="eager"></iframe>`;
   document.getElementById('gameBody').style.display='none';
   document.getElementById('gClaim').style.display='block';
+  setClaimReady(false);
+  clearTimeout(claimFallbackTimer);
+  // 外站遊戲（跨網域）無法回報結束，改為至少遊玩一段時間後解鎖
+  if(/^https?:/i.test(g.src) && !g.src.startsWith(location.origin)){
+    claimFallbackTimer=setTimeout(()=>{ if(claimGameId===id) setClaimReady(true); }, 60000);
+  }
   renderMiniQueue();
 }
+/* 領取鎖：必須真的玩完一局（遊戲 iframe 發出 sushi:round-end）才可領取 */
+let claimReady=false, claimFallbackTimer=null;
+function setClaimReady(on){
+  claimReady=!!on;
+  const btn=document.querySelector('#gClaim .btn-primary'), hint=document.querySelector('#gClaim .g-claim-hint');
+  if(!btn) return;
+  btn.disabled=!claimReady;
+  btn.style.opacity=claimReady?'':'.45';
+  btn.style.cursor=claimReady?'':'not-allowed';
+  btn.textContent=t(claimReady?'game.claim':'game.claimLocked');
+  if(hint) hint.textContent=t(claimReady?'game.claimReady':'game.claimLockedHint');
+}
+window.addEventListener('message', e=>{
+  const d=e.data;
+  if(!d || d.type!=='sushi:round-end' || !isGameOpen()) return;
+  const ifr=document.querySelector('#gameFrame iframe');
+  if(!ifr || e.source!==ifr.contentWindow) return;
+  if(!claimReady){ setClaimReady(true); toast(t('game.claimReady')); }
+});
 function closeGameFrameOnly(){
+  clearTimeout(claimFallbackTimer); claimReady=false;
   const frame=document.getElementById('gameFrame'); if(frame) frame.innerHTML='';
   document.getElementById('gameBody').style.display='none';
   document.getElementById('gClaim').style.display='none';
@@ -556,7 +585,8 @@ function closeGame(){
   render();
 }
 function claimGame(){
-  if(!claimGameId) return;
+  if(!claimGameId || !claimReady) return;
+  setClaimReady(false); clearTimeout(claimFallbackTimer);
   const g=GAMES.find(x=>x.id===claimGameId);
   const r=award(g.id, g.base);
   const frame=document.getElementById('gameFrame'); if(frame) frame.innerHTML='';

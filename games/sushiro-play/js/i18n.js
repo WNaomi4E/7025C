@@ -105,7 +105,7 @@
 
       // 游戏页
       'play.title': '寿司小游戏',
-      'play.sub': '三个游戏共享“盘子积分”，攒够就去“我的盘子”抽奖吧！',
+      'play.sub': '三个游戏共享“盘子积分”，快来挑战吧！',
       'play.tabsAria': '选择游戏',
       'play.panelAria': '游戏区域',
       'game.catchShort': '回转抓寿司',
@@ -469,7 +469,7 @@
       'menu.all': 'All',
 
       'play.title': 'Sushi Mini Games',
-      'play.sub': 'All three games share your plate points — save up and spin for prizes in My Plates!',
+      'play.sub': 'All three games share your plate points — give them a try!',
       'play.tabsAria': 'Choose a game',
       'play.panelAria': 'Game area',
       'game.catchShort': 'Conveyor Catch',

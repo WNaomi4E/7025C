@@ -117,6 +117,7 @@ function step(now){
    tone(event.points?(event.type==='gold'?680:460):180);
   }
   if(event.kind==='passed'||event.kind==='over'){
+   try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
    panel(event.kind);
    return;
   }

@@ -1021,6 +1021,7 @@
   }
 
   function onWin() {
+    try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
     S.busy = true;
     S.inGame = false;
     Store.remove(STORAGE_KEYS.save);
@@ -1168,6 +1169,7 @@
   }
 
   function openFailModal() {
+    try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
     // 还有能腾出位置的道具时,提供“用道具帮一把”
     const canRescue = !S.used.chopsticks || !S.used.seat || (!S.used.undo && S.history.length > 0);
     const hasTiers = !!LEVELS[S.levelIndex].perGroup;

@@ -496,18 +496,19 @@
 
   function renderChrome() {
     const page = document.body.dataset.page;
+    const single = !!document.body.dataset.game; // 独立小游戏页：不放任何跳到其他页面的链接
     const header = document.createElement('header');
     header.className = 'site-header';
     header.innerHTML = `
       <div class="container">
-        <a class="brand-link" href="index.html" data-i18n-attr="aria-label:nav.homeAria">
+        ${single ? '<span class="brand-link">' : '<a class="brand-link" href="index.html" data-i18n-attr="aria-label:nav.homeAria">'}
           <span class="asset" data-asset="logo"></span>
           <span class="brand-tag" data-i18n="brand.tag"></span>
-        </a>
+        ${single ? '</span>' : '</a>'}
         <div class="header-actions">
-          <a class="points-pill" href="my-plates.html" data-i18n-attr="aria-label:header.pointsAria;title:header.pointsAria">
+          ${single ? '<span class="points-pill">' : '<a class="points-pill" href="my-plates.html" data-i18n-attr="aria-label:header.pointsAria;title:header.pointsAria">'}
             ${ICONS.coin}<span id="points-count">0</span>
-          </a>
+          ${single ? '</span>' : '</a>'}
           <button class="icon-btn" type="button" id="sound-toggle"></button>
           <button class="lang-toggle" type="button" id="lang-toggle" data-i18n-attr="aria-label:header.langAria;title:header.langAria">
             <span data-l="zh">中</span>/<span data-l="en">EN</span>
@@ -516,6 +517,9 @@
       </div>`;
     document.body.prepend(header);
 
+    if (single) {
+      document.body.style.paddingBottom = '16px';
+    } else {
     const nav = document.createElement('nav');
     nav.className = 'bottom-nav';
     nav.setAttribute('data-i18n-attr', 'aria-label:nav.aria');
@@ -523,6 +527,7 @@
       `<a href="${n.href}" ${n.id === page ? 'aria-current="page"' : ''}>${ICONS[n.icon]}<span data-i18n="${n.key}"></span></a>`
     ).join('');
     document.body.appendChild(nav);
+    }
 
     const footer = document.createElement('footer');
     footer.className = 'site-footer';
@@ -1076,6 +1081,8 @@
       if (g.afterEnd) extra = await g.afterEnd(this);
       if (extra && extra.bonusPoints) this.points += extra.bonusPoints;
       const isBest = Store.recordGame(g.id, { score: this.score, points: this.points, plates: this.plates });
+      // 通知外层「等候俱樂部」：已玩完一局，可以領取
+      try { if (window.parent !== window) window.parent.postMessage({ type: 'sushi:round-end', game: g.id, score: this.score }, '*'); } catch (e) { /* 忽略 */ }
       Sound.play('win');
       if (isBest) confetti();
       Modal.open({
@@ -1087,10 +1094,8 @@
             <div class="stat"><small data-i18n="result.points"></small><b>+${this.points}</b></div>
             <div class="stat"><small data-i18n="result.plates"></small><b>${this.plates}</b></div>
           </div>
-          ${extra && extra.msgKey ? `<p style="margin-top:12px" data-i18n="${extra.msgKey}" data-i18n-vars='${vars(extra.msgVars || {})}'></p>` : ''}
-          <p class="section-sub" style="margin-top:12px" data-i18n="result.hint" data-i18n-vars='${vars({ n: D.LOTTERY.cost })}'></p>`,
+          ${extra && extra.msgKey ? `<p style="margin-top:12px" data-i18n="${extra.msgKey}" data-i18n-vars='${vars(extra.msgVars || {})}'></p>` : ''}`,
         actions: [
-          { key: 'result.toLottery', cls: 'btn-ghost', onClick: () => { location.href = 'my-plates.html#lottery'; } },
           { key: 'game.again', autofocus: true, onClick: (c) => { c(); this.start(); } },
         ],
       });
@@ -1100,6 +1105,8 @@
   function initPlay() {
     if (!window.SushiGames) return;
     GameShell.init();
+    const only = document.body.dataset.game;
+    if (only && window.SushiGames[only]) { GameShell.select(only); return; }
     const tabs = $$('.tab');
     const choose = (id, focus) => {
       tabs.forEach((b) => {
