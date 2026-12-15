@@ -150,6 +150,7 @@
   <div class="toast" id="toast"></div>
   <div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
 </div>
-<script src="app.js?v=9"></script>
+<!-- 每次都載入最新的 app.js（不用手動改版本號） -->
+<script>document.write('<script src="app.js?t='+Date.now()+'"><\/script>');</script>
 </body>
 </html>

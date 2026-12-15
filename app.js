@@ -551,7 +551,7 @@ function openGame(id){
   document.getElementById('gameOv').classList.add('on');
   const frame=document.getElementById('gameFrame');
   // 同站遊戲加上版本號，網站更新後瀏覽器一定拿到最新版
-  const src=/^https?:/i.test(g.src)?g.src:g.src+(g.src.includes('?')?'&':'?')+'v='+BUILD;
+  const src=/^https?:/i.test(g.src)?g.src:g.src+(g.src.includes('?')?'&':'?')+'v='+BUILD+'-'+Date.now();
   frame.innerHTML=`<iframe src="${src}" title="${gname(g)}" allow="autoplay; fullscreen" loading="eager"></iframe>`;
   document.getElementById('gameBody').style.display='none';
   document.getElementById('gClaim').style.display='block';
