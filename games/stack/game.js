@@ -68,7 +68,7 @@
   const TILE_W = 56, TILE_H = 64;    // 牌面尺寸(px)
   const HALF_W = TILE_W / 2, HALF_H = TILE_H / 2;
   const ANIM = { fly: 220, eat: 300, sweep: 600, flip: 300, wheel: 3200 };  // 动画时长(ms):移动、消除、芥末扫过、翻牌、转盘
-  const TILE_SCALE = 0.85;           // 牌整体缩放(在“刚好放得下”的基础上再缩小 15%)
+  const TILE_SCALE = 1;              // 牌整体缩放(1 = 刚好放得下;原本 0.85 牌太小不好点)
 
   // 每层牌的错位方式(单位:半张牌),让上下层交错露出一部分
   const LAYER_OFFSETS = [[0, 0], [1, 1], [1, 0], [0, 1]];
