@@ -141,7 +141,7 @@ function applyStaticI18n(){
    數據
    ============================================================ */
 /* 每次更新網站時改一下 BUILD，遊戲頁就不會用到瀏覽器裡的舊版 */
-const BUILD='20261216c';
+const BUILD='20261216d';
 /* 原版遊戲：iframe 原樣載入，玩法不改动 */
 const GAMES = [
   {id:'wasabi', name:'芥末剛剛好', en:'Wasabi Perfect', desc:'指針入綠點就擠，考你時機。', enDesc:'Hit the button when the needle enters the green zone.', icon:'芥', c1:'#7FB069', c2:'#4E7C3A', tag:'時機/Timing', drop:['軍艦'], base:120, src:'games/wasabi/index.html', img:'assets/sushi/s6.jpg'},

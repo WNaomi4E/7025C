@@ -246,3 +246,18 @@ body.sr-hcx #phone::before{background:radial-gradient(rgba(91,58,41,.12) 1.3px,t
 body.sr-hcx .sr-header{position:relative;z-index:31;flex:0 0 auto}
 body.sr-hcx .panel .title{font-size:1.7rem;letter-spacing:0;text-shadow:none;font-weight:900;color:var(--sr-red-dark);margin-bottom:4px}
 body.sr-hcx .panel .subtitle{letter-spacing:0;font-weight:800;color:var(--sr-muted)}
+/* 竹簾換成淺色，配合奶油底 */
+body.sr-hcx #stage{margin-top:14px}
+body.sr-hcx #basket{
+  background:linear-gradient(180deg,#F6E3BE 0%,#EFD3A0 100%);
+  border:var(--sr-stroke) solid var(--sr-soy);box-shadow:var(--sr-shadow);border-radius:var(--sr-r-m);
+}
+body.sr-hcx #basket::before{
+  background:
+    linear-gradient(0deg,transparent 30%,rgba(91,58,41,.35) 30%,rgba(91,58,41,.35) 31.2%,transparent 31.2%),
+    linear-gradient(0deg,transparent 68%,rgba(91,58,41,.35) 68%,rgba(91,58,41,.35) 69.2%,transparent 69.2%),
+    repeating-linear-gradient(90deg,rgba(150,105,60,.22) 0 1px,transparent 1px 12px,rgba(150,105,60,.22) 12px 13px);
+}
+body.sr-hcx #basket::after{background:radial-gradient(ellipse 90% 60% at 50% -10%,rgba(255,255,255,.35),transparent 60%)}
+body.sr-hcx .basketStamp{opacity:.28}
+body.sr-hcx #scaleDeco{opacity:.55}
