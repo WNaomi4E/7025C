@@ -140,6 +140,8 @@ function applyStaticI18n(){
 /* ============================================================
    數據
    ============================================================ */
+/* 每次更新網站時改一下 BUILD，遊戲頁就不會用到瀏覽器裡的舊版 */
+const BUILD='20261216c';
 /* 原版遊戲：iframe 原樣載入，玩法不改动 */
 const GAMES = [
   {id:'wasabi', name:'芥末剛剛好', en:'Wasabi Perfect', desc:'指針入綠點就擠，考你時機。', enDesc:'Hit the button when the needle enters the green zone.', icon:'芥', c1:'#7FB069', c2:'#4E7C3A', tag:'時機/Timing', drop:['軍艦'], base:120, src:'games/wasabi/index.html', img:'assets/sushi/s6.jpg'},
@@ -548,7 +550,9 @@ function openGame(id){
   document.getElementById('gBest').textContent=t('game.best')+' '+(S.best[id]||0);
   document.getElementById('gameOv').classList.add('on');
   const frame=document.getElementById('gameFrame');
-  frame.innerHTML=`<iframe src="${g.src}" title="${gname(g)}" allow="autoplay; fullscreen" loading="eager"></iframe>`;
+  // 同站遊戲加上版本號，網站更新後瀏覽器一定拿到最新版
+  const src=/^https?:/i.test(g.src)?g.src:g.src+(g.src.includes('?')?'&':'?')+'v='+BUILD;
+  frame.innerHTML=`<iframe src="${src}" title="${gname(g)}" allow="autoplay; fullscreen" loading="eager"></iframe>`;
   document.getElementById('gameBody').style.display='none';
   document.getElementById('gClaim').style.display='block';
   setClaimReady(false); lastRoundScore=null;
