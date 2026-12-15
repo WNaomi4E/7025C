@@ -1129,7 +1129,7 @@ function updateHUD(){
 function onWin(){
   if (Game.busy) return;
   Game.busy = true;
-  try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+  try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:Game.cards.filter(c=>c.removed).length},'*')}catch(e){}
   Sound.win(); vibrate([20,40,20,40,60]);
   document.getElementById('winGoose').innerHTML = sushiSVG(SUSHI_TYPES[0], {eye:'happy'});
   document.getElementById('winLevel').textContent = Game.level;
@@ -1140,7 +1140,7 @@ function onWin(){
 
 function onLose(){
   if (Game.busy) return;
-  try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+  try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:Game.cards.filter(c=>c.removed).length},'*')}catch(e){}
   Game.busy = true;
   Sound.fail(); vibrate([30,50,30]);
   document.getElementById('loseGoose').innerHTML = sushiSVG(SUSHI_TYPES[7], {eye:'sad'});

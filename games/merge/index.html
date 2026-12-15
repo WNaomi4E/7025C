@@ -813,7 +813,7 @@
 
   function gameOver() {
     state = 'over';
-    try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+    try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:score},'*')}catch(e){}
     if (score > best) { best = score; writeBest(best); }
     syncUI();
     showOver();

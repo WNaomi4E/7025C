@@ -398,7 +398,7 @@ function render(time) {
     alt=burst.height-p*p*116;
     if(p===1){
       phase='over';hopAudio.stop();
-      try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+      try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:score},'*')}catch(e){}
       $('heading').textContent='本轮结束';
       $('message').textContent='跳过 '+jumps+' 盘 · 本轮 '+score+' 分 · 最高 '+best+' 分';
       $('start').textContent='再跳一局';$('overlay').hidden=false;$('start').focus({preventScroll:true});

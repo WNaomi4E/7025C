@@ -464,7 +464,7 @@ function playTone(hit) {
 
 function finish() {
  playing = false;
- try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+ try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:round.score},'*')}catch(e){}
  pause();
  clearTimeout(feedbackTimer);
  play.hidden = true;

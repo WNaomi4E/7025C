@@ -841,7 +841,7 @@ function burst(from,count){
 function finish(){
  if(run.ended)return;
  run.ended=true;
- try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end'},'*')}catch(e){}
+ try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:Math.round(run.revenue)||0},'*')}catch(e){}
  const {level,revenue,orders,loss,tips,best,fevers}=run;
  const pass=revenue>=level.target, achieved=missionMet();
  const stars=pass?(achieved&&revenue>=level.stars[2]?3:achieved&&revenue>=level.stars[1]?2:1):0;
