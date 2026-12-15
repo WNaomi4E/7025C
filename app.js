@@ -200,10 +200,12 @@ function load(){
     if(d && d.v===1){
       if(Array.isArray(d.dex)){ const o={}; d.dex.forEach(id=>{ if(typeof id==='string') o[id]={src:'legacy',t:Date.now()}; }); d.dex=o; }
       d.dex = d.dex || {};
+      // 舊存檔一開始被送了 12,500 假積分：改成只算真正玩遊戲賺到的
+      if(!d.noSeed){ d.coins = Object.values(d.earned||{}).reduce((a,b)=>a+(+b||0),0); d.noSeed=true; }
       return d;
     }
   }catch(e){}
-  return {v:1, coins:12500, name:'我', queue:null, best:{}, plays:{}, log:[], earned:{}, dex:{}, dexLog:[], badge:[], taken:{}};
+  return {v:1, noSeed:true, coins:0, name:'我', queue:null, best:{}, plays:{}, log:[], earned:{}, dex:{}, dexLog:[], badge:[], taken:{}};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 function gname(g){ return lang==='en'?g.en:g.name; }

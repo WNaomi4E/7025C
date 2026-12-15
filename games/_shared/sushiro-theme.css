@@ -133,3 +133,111 @@ body.sr-hop .plate-timer{border:2px solid var(--sr-soy);border-radius:var(--sr-r
 body.sr-hop .pip{border-color:var(--sr-soy)}
 body.sr-hop kbd{border:2px solid var(--sr-soy);background:var(--sr-white);color:var(--sr-soy);font-weight:800}
 body.sr-hop .status a{color:var(--sr-red-dark);font-weight:800}
+
+/* =========================================================
+   壽司消消樂（Q版）—— 全屏版面，保留原排版，只換配色/描邊/按鈕
+   ========================================================= */
+body.sr-stack{
+  --brand-red:var(--sr-red); --brand-red-dark:var(--sr-red-dark);
+  --bg:var(--sr-cream); --panel:var(--sr-white); --text:var(--sr-ink); --text-soft:var(--sr-muted);
+  --border:var(--sr-soy); --key:var(--sr-cream); --display:var(--sr-font); --font:var(--sr-font);
+  --tile-line:var(--sr-soy);
+}
+body.sr-stack .hero{border-bottom:4px solid var(--sr-red-dark)}
+body.sr-stack .logo{filter:none;background:var(--sr-white);border:3px solid var(--sr-red-dark);border-radius:50%;padding:14px;width:132px}
+body.sr-stack .btn{border:var(--sr-stroke) solid var(--sr-soy);border-radius:999px}
+body.sr-stack .btn-primary{border:var(--sr-stroke) solid var(--sr-soy);box-shadow:0 5px 0 var(--sr-red-dark)}
+body.sr-stack .btn-primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sr-red-dark)}
+body.sr-stack .btn-secondary{border:var(--sr-stroke) solid var(--sr-soy);color:var(--sr-soy);box-shadow:0 5px 0 rgba(91,58,41,.35)}
+body.sr-stack .btn-secondary:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(91,58,41,.35);background:var(--sr-cream-deep)}
+body.sr-stack .game-header{background:var(--sr-red);color:var(--sr-white);box-shadow:none;border-bottom:4px solid var(--sr-red-dark)}
+body.sr-stack .game-header .icon-btn{color:var(--sr-white)}
+body.sr-stack .hdr-logo{background:var(--sr-white);border-radius:50%;border:2px solid var(--sr-red-dark);padding:3px}
+body.sr-stack .level-name{color:var(--sr-white)}
+body.sr-stack .score-hint{color:rgba(255,255,255,.85)}
+body.sr-stack .progress{background:rgba(255,255,255,.3);border:2px solid var(--sr-red-dark);height:9px}
+body.sr-stack .progress i{background:var(--sr-mustard)}
+body.sr-stack .slots-panel,body.sr-stack .props-panel{border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow)}
+body.sr-stack .slot::before{border:2px dashed rgba(91,58,41,.35);background:var(--sr-cream)}
+body.sr-stack .prop-btn{border:2px solid var(--sr-soy);border-radius:var(--sr-r-s);background:var(--sr-cream);box-shadow:0 3px 0 rgba(91,58,41,.3)}
+body.sr-stack .prop-btn:active{transform:translateY(3px);box-shadow:none;background:var(--sr-cream-deep)}
+body.sr-stack .prop-badge{border:1.5px solid var(--sr-soy)}
+body.sr-stack .modal-card{border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow),0 20px 50px rgba(0,0,0,.2)}
+body.sr-stack .modal-title{color:var(--sr-red-dark)}
+body.sr-stack .fact-bubble,body.sr-stack .toast{border:2px solid var(--sr-soy)}
+body.sr-stack #app.in-game .toolbar{color:var(--sr-white)}
+body.sr-stack #app.in-game .lang-btn span{opacity:.6}
+body.sr-stack #app.in-game .lang-btn span.on{color:var(--sr-white);opacity:1;text-decoration:underline;text-underline-offset:3px}
+
+/* =========================================================
+   一日店長 —— 頂欄換成紅色 + logo，按鈕/卡片/對話框套統一描邊；店內場景圖保留
+   ========================================================= */
+body.sr-master{background:var(--sr-cream);color:var(--sr-ink);font-family:var(--sr-font)}
+body.sr-master #shell{font-family:var(--sr-font)}
+body.sr-master .top{background:var(--sr-red);border-bottom:4px solid var(--sr-red-dark);color:var(--sr-white);grid-template-columns:auto 1fr auto;gap:10px}
+body.sr-master .top #lobby{display:none}
+body.sr-master .top .brand{display:flex;align-items:center;gap:10px;text-align:left;color:var(--sr-white);font-size:1rem;letter-spacing:.02em}
+body.sr-master .top .brand small{display:inline-block;margin:0;font-size:.8rem;font-weight:800;letter-spacing:0;background:rgba(255,255,255,.18);padding:3px 12px;border-radius:999px}
+body.sr-master .top .brand > span:first-child{display:none}
+body.sr-master .top-right button{background:transparent;color:var(--sr-white);border:2px solid rgba(255,255,255,.75);border-radius:999px;box-shadow:none}
+body.sr-master button{border:2px solid var(--sr-soy);box-shadow:0 3px 0 rgba(91,58,41,.45);border-radius:var(--sr-r-s)}
+body.sr-master button:active:not(:disabled){box-shadow:0 1px 0 rgba(91,58,41,.45)}
+body.sr-master .primary{background:var(--sr-red);border:var(--sr-stroke) solid var(--sr-soy);border-radius:999px;box-shadow:0 5px 0 var(--sr-red-dark);color:var(--sr-white)}
+body.sr-master .primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--sr-red-dark)}
+body.sr-master .profile span,body.sr-master .profile button{border:2px solid var(--sr-soy);background:var(--sr-white);color:var(--sr-soy)}
+body.sr-master .hero{border:var(--sr-stroke) solid var(--sr-soy);box-shadow:var(--sr-shadow)}
+body.sr-master .hero h1{color:var(--sr-red-dark)}
+body.sr-master .kicker{color:var(--sr-red-dark)}
+body.sr-master .shop-label{border:2px solid var(--sr-soy);background:var(--sr-white)}
+body.sr-master #menu button{background:var(--sr-white)}
+body.sr-master dialog{background:var(--sr-white);border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow)}
+body.sr-master dialog h2{color:var(--sr-red-dark)}
+body.sr-master #toast{background:var(--sr-ink);border:2px solid var(--sr-soy)}
+body.sr-master footer{color:var(--sr-muted)}
+
+/* =========================================================
+   Catch the Sushi（寫實版）—— 寿司和木桌保持寫實，只把按鈕/托盤/彈窗換成統一樣式
+   ========================================================= */
+body.sr-hcx{font-family:var(--sr-font)}
+body.sr-hcx .topPill,body.sr-hcx .iconbtn{background:var(--sr-white);border:2px solid var(--sr-soy);box-shadow:0 3px 0 rgba(91,58,41,.45);color:var(--sr-soy);font-family:var(--sr-font)}
+body.sr-hcx #tray{background:var(--sr-cream);border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow),0 10px 20px rgba(40,25,10,.3)}
+body.sr-hcx .slot{background:var(--sr-cream-deep);border:2px dashed rgba(91,58,41,.35);box-shadow:none}
+body.sr-hcx .tool{background:var(--sr-white);border:2px solid var(--sr-soy);border-radius:var(--sr-r-s);box-shadow:0 4px 0 rgba(91,58,41,.45);color:var(--sr-soy);font-family:var(--sr-font)}
+body.sr-hcx .tool:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(91,58,41,.45)}
+body.sr-hcx .tool .badge{background:var(--sr-red);border:1.5px solid var(--sr-soy);box-shadow:none}
+body.sr-hcx .overlay{background:rgba(43,29,22,.5)}
+body.sr-hcx .panel{background:var(--sr-white);border:var(--sr-stroke) solid var(--sr-soy);box-shadow:var(--sr-shadow),0 20px 50px rgba(20,15,10,.4)}
+body.sr-hcx .panel h2,body.sr-hcx .panel .title{color:var(--sr-red-dark)}
+body.sr-hcx .panel p,body.sr-hcx .panel .subtitle,body.sr-hcx .stat{color:var(--sr-muted)}
+body.sr-hcx .stat b{color:var(--sr-ink)}
+body.sr-hcx .btn{background:var(--sr-red);border:var(--sr-stroke) solid var(--sr-soy);box-shadow:0 5px 0 var(--sr-red-dark);font-family:var(--sr-font);letter-spacing:.02em}
+body.sr-hcx .btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--sr-red-dark)}
+body.sr-hcx .btn.ghost{background:var(--sr-white);color:var(--sr-soy);box-shadow:0 5px 0 rgba(91,58,41,.35)}
+body.sr-hcx .btn.ghost:active{box-shadow:0 1px 0 rgba(91,58,41,.35)}
+body.sr-hcx #toast{border:2px solid var(--sr-soy)}
+
+/* =========================================================
+   壽司大捕撈（與芥末剛剛好同一套 game.css）
+   ========================================================= */
+body.sr-catch{background:var(--sr-cream);color:var(--sr-ink);font-family:var(--sr-font)}
+body.sr-catch .game{font-family:var(--sr-font);padding-top:10px}
+body.sr-catch .masthead{justify-content:flex-end}
+body.sr-catch .masthead .brand{display:none}
+body.sr-catch .heading{text-align:left}
+body.sr-catch .heading p{color:var(--sr-red-dark)}
+body.sr-catch .heading h1{color:var(--sr-ink);font-size:clamp(1.4rem,5vw,1.9rem);letter-spacing:0;font-weight:900}
+body.sr-catch .heading span,body.sr-catch #hint{color:var(--sr-muted)}
+body.sr-catch .hud{gap:8px;background:none;border:0;box-shadow:none;padding:0}
+body.sr-catch .hud div{background:var(--sr-white);border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-s);box-shadow:var(--sr-shadow);color:var(--sr-muted)}
+body.sr-catch .hud div+div{border-left:var(--sr-stroke) solid var(--sr-soy)}
+body.sr-catch .hud strong{color:var(--sr-ink)}
+body.sr-catch .stage{border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow)}
+body.sr-catch .primary,body.sr-catch .secondary{border:var(--sr-stroke) solid var(--sr-soy);border-radius:999px}
+body.sr-catch .primary{background:var(--sr-red);color:var(--sr-white);box-shadow:0 5px 0 var(--sr-red-dark)}
+body.sr-catch .primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--sr-red-dark)}
+body.sr-catch .secondary{background:var(--sr-white);color:var(--sr-soy);box-shadow:0 5px 0 rgba(91,58,41,.35)}
+body.sr-catch .overlay{background:rgba(255,246,230,.7)}
+body.sr-catch .panel{background:var(--sr-white);border:var(--sr-stroke) solid var(--sr-soy);border-radius:var(--sr-r-m);box-shadow:var(--sr-shadow)}
+body.sr-catch .panel h2{color:var(--sr-red-dark)}
+body.sr-catch .panel .eyebrow,body.sr-catch .panel p{color:var(--sr-muted)}
+body.sr-catch #results div{background:var(--sr-cream);border:2px solid var(--sr-soy);border-radius:var(--sr-r-s)}
