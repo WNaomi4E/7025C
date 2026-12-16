@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#B81D23">
+<title>壽司郎等候俱樂部 · SUSHIRO WAITING CLUB</title>
+<link rel="stylesheet" href="style.css?v=card-blend-1">
+</head>
+<body>
+<div class="phone">
+
+  <div class="sb"><span id="clock">18:06</span><span class="sb-r">SUSHIRO　▮▮▮ 4G</span></div>
+
+  <header class="top">
+    <div>
+      <div class="brand">壽司郎<span class="brand-en">SUSHIRO HK</span></div>
+      <div class="brand-sub" data-i18n="brand.sub">等候俱樂部 · Waiting Club</div>
+    </div>
+    <div class="top-act">
+      <button class="lang-pill" onclick="toggleLang()" aria-label="Switch language"><span id="langLabel">繁</span></button>
+      <button class="coin-pill" onclick="go('me')" aria-label="My coins">
+        <span class="coin-dot"></span><span id="coinNum">0</span><span class="coin-unit">COINS</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page on" id="p-home">
+      <div class="hero">
+        <div class="kicker" data-i18n="hero.kicker">DON'T JUST WAIT. PLAY SUSHI.</div>
+        <h1 data-i18n="hero.title">等待，也是一場<br>好玩的壽司之旅。</h1>
+        <div class="hero-line"></div>
+      </div>
+
+      <div id="homeTicket"></div>
+
+      <div class="sec-head">
+        <div>
+          <div class="sec-title" data-i18n="home.playTitle">等多少，玩多少</div>
+          <div class="sec-sub" data-i18n="home.playSub">一局遊戲，一點積分，一場期待</div>
+        </div>
+        <button class="link" onclick="go('games')" data-i18n="home.allGames">全部遊戲 ›</button>
+      </div>
+      <div class="strip" id="homeGames"></div>
+
+      <div class="earn-card" onclick="go('me')">
+        <div>
+          <div class="earn-label" data-i18n="home.myCoins">我的 Sushi Coins</div>
+          <div class="earn-num" id="homeCoins">0</div>
+        </div>
+        <div class="earn-side">
+          <div class="earn-today" id="homeToday">今日 +0</div>
+          <div class="earn-go" data-i18n="home.viewLog">查看紀錄 ›</div>
+        </div>
+      </div>
+
+      <div class="sec-head"><div class="sec-title" data-i18n="home.recent">最近活動</div></div>
+      <div id="homeLog" class="log-list"></div>
+
+      <div class="disclaimer" data-i18n="home.disclaimer">本頁為互動示範 · 排隊與叫號為模擬數據，並非真實門市系統</div>
+    </section>
+
+    <section class="page" id="p-queue">
+      <h2 class="ptitle" data-i18n="queue.title">排隊取號</h2>
+      <p class="psub" data-i18n="queue.sub">取號後可以先去逛逛，快到號時我們會提醒你。</p>
+
+      <div id="takeBox">
+        <div class="field">
+          <label data-i18n="queue.store">選擇分店</label>
+          <select id="storeSel"></select>
+        </div>
+        <div class="field">
+          <label data-i18n="queue.party">用餐人數</label>
+          <div class="party" id="partyPick"></div>
+        </div>
+        <button class="btn-primary full" id="btnTake" onclick="takeTicket()" data-i18n="queue.take">取號 · 開始等候</button>
+        <div class="hint" data-i18n="queue.hint">示範取號不會佔用真實門市名額</div>
+      </div>
+
+      <div id="queueBox" style="display:none"></div>
+    </section>
+
+    <section class="page" id="p-games">
+      <h2 class="ptitle" data-i18n="games.title">遊戲中心</h2>
+      <p class="psub" data-i18n="games.sub">等待時光不空白 · 每一局都能賺 Sushi Coins</p>
+      <div class="game-grid" id="gameGrid"></div>
+      <div class="disclaimer" data-i18n="games.disclaimer">以下為同事已完成的原版小遊戲，玩法完整保留</div>
+    </section>
+
+    <section class="page" id="p-board">
+      <h2 class="ptitle" data-i18n="board.title">排行榜</h2>
+      <p class="psub" data-i18n="board.sub">今日誰最會「等」？</p>
+      <div class="seg" id="boardSeg">
+        <button class="on" data-board="coins" onclick="setBoard('coins')" data-i18n="board.today">今日積分</button>
+        <button data-board="score" onclick="setBoard('score')" data-i18n="board.score">遊戲成績</button>
+      </div>
+      <div id="boardList"></div>
+      <div class="disclaimer" data-i18n="board.disclaimer">排行榜玩家為模擬數據，展示用</div>
+    </section>
+
+    <section class="page" id="p-me">
+      <div class="profile" id="profileCard"></div>
+      <div class="stat-row" id="statRow"></div>
+      <div class="sec-head"><div class="sec-title" data-i18n="me.achievements">成就勳章</div></div>
+      <div class="badges" id="badges"></div>
+
+      <div class="sec-head"><div class="sec-title" data-i18n="me.dex">壽司圖鑑</div></div>
+      <div class="dex-book" id="dexBook"></div>
+      <div class="dex-filter" id="dexFilter"></div>
+      <div class="dex" id="dex"></div>
+      <div class="dex-foot" id="dexFoot"></div>
+
+      <div class="sec-head"><div class="sec-title" data-i18n="me.records">遊戲紀錄</div></div>
+      <div id="meLog" class="log-list"></div>
+      <button class="btn-ghost full" onclick="resetDemo()" data-i18n="me.reset">重置示範資料</button>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <button class="on" data-tab="home" onclick="go('home')"><span class="ic ic-home"></span><span data-i18n="tab.home">首頁</span></button>
+    <button data-tab="queue" onclick="go('queue')"><span class="ic ic-q"></span><span data-i18n="tab.queue">排隊</span></button>
+    <button data-tab="games" onclick="go('games')"><span class="ic ic-g"></span><span data-i18n="tab.games">遊戲</span></button>
+    <button data-tab="board" onclick="go('board')"><span class="ic ic-b"></span><span data-i18n="tab.board">排行</span></button>
+    <button data-tab="me" onclick="go('me')"><span class="ic ic-m"></span><span data-i18n="tab.me">我的</span></button>
+  </nav>
+
+  <!-- 游戏浮层：iframe 原样加载做好的游戏，玩法不改动 -->
+  <div class="overlay" id="gameOv">
+    <div class="g-top">
+      <button class="g-back" onclick="closeGame()">‹ <span data-i18n="game.back">遊戲中心</span></button>
+      <div class="g-title" id="gTitle">遊戲</div>
+      <div class="g-best" id="gBest"></div>
+    </div>
+    <div id="miniQueue" class="miniq" style="display:none"></div>
+    <div id="gameFrame" class="g-frame"></div>
+    <div class="g-claim" id="gClaim">
+      <button class="btn-primary full" onclick="claimGame()" disabled>完成 · 領取 Sushi Coins ›</button>
+      <div class="g-claim-hint">玩完原版遊戲後，返回領取獎勵與圖鑑收藏</div>
+    </div>
+    <div id="gameBody" class="g-body" style="display:none"></div>
+  </div>
+
+  <!-- 解锁收藏动画层 -->
+  <div class="unlock-ov" id="unlockOv">
+    <div class="unlock-rays"></div>
+    <div class="unlock-card" id="unlockCard"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+</div>
+<!-- 每次都載入最新的 app.js（不用手動改版本號） -->
+<script>document.write('<script src="app.js?t='+Date.now()+'"><\/script>');</script>
+</body>
+</html>
