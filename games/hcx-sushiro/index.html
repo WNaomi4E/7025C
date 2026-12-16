@@ -527,7 +527,6 @@ function makeLayout(cfg, level, sidePiles){
     ()=>{ const a=1.5+Math.random()*1.2, b=2.6-a*0.4; return (x,y)=> ((x-mid)/(a+0.6))**2+((y-mid)/b)**2 <= 1; },
     ()=>{ const a=1.2+Math.random()*.6; return (x,y)=> Math.min(Math.hypot(x-mid+a,y-mid), Math.hypot(x-mid-a,y-mid)) <= 1.3; },
     ()=>{ const w=.6+Math.random()*.6; return (x,y)=> Math.abs(y-mid) <= w || Math.abs(x-mid) <= w; },
-    ()=>(x,y)=> true,
   ];
   const seen = new Set();
   const subcells = s => { const out=[]; for (let a=0;a<Q;a++) for (let b=0;b<Q;b++) out.push((Math.round(s.x*Q)+a)+','+(Math.round(s.y*Q)+b)); return out; };
@@ -535,23 +534,36 @@ function makeLayout(cfg, level, sidePiles){
   const gen = [];
   let count = 0;
   const goal = cfg.main;
-  for (let n=0; n<cfg.layers*3 && gen.length<cfg.layers && count<goal; n++){
-    const inShape = level === 1 ? (n===0 ? (x,y)=>Math.abs(x-mid)<=1.1&&Math.abs(y-mid)<=1.1 : (x,y)=>Math.abs(x-mid)<=2.1&&Math.abs(y-mid)<=2.1)
-                                : SHAPES[rand(SHAPES.length)]();
-    const want = Math.min(goal - count, level === 1 ? (n===0?9:16) : 5 + rand(8));
+  if (level === 1){
+    /* 第 1 關：小花形（上：十字 4 張、中：錯開半格 2×2、下：菱形 13 張） */
+    const c0 = Math.round(mid);
+    gen.push([[0,-1],[-1,0],[1,0],[0,1]].map(([dx,dy])=>({x:c0+dx, y:c0+dy})));
+    gen.push([[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]].map(([dx,dy])=>({x:c0+dx, y:c0+dy})));
+    const base = [];
+    for (let dy=-2; dy<=2; dy++) for (let dx=-2; dx<=2; dx++) if (Math.abs(dx)+Math.abs(dy)<=2) base.push({x:c0+dx, y:c0+dy});
+    gen.push(base);
+    gen.forEach(ly=>ly.forEach(c=>{ c.x -= c0-mid; c.y -= c0-mid; }));
+    count = 21;
+  }
+  for (let n=0; level>1 && n<cfg.layers*3 && gen.length<cfg.layers && count<goal; n++){
+    /* 每層：整齊對齊成行列、填滿一個形狀、左右嚴格對稱；層與層錯開 1/4 或 1/2 張 */
+    const inShape = SHAPES[rand(SHAPES.length)]();
+    const ox = [0, .5][rand(2)], oy = [0, .25, .5, .75][rand(4)];
     const layer = [];
-    const fits = c => c.x>=0 && c.y>=0 && c.x<=G-1 && c.y<=G-1 && inShape(c.x,c.y)
-                      && !layer.some(o=>overlaps(o,c)) && visibleEnough(c);
-    for (let t=0; t<300 && layer.length<want; t++){
-      // 第 1 關用整齊格子，之後用 1/4 格隨機位置
-      const c = level === 1 ? { x:q(Math.round(Math.random()*(G-1)) + (n%2?0.5:0)), y:q(Math.round(Math.random()*(G-1)) + (n%2?0.5:0)) }
-                            : { x:q(Math.random()*(G-1)), y:q(Math.random()*(G-1)) };
-      if (!fits(c)) continue;
-      layer.push(c);
-      const m = { x:q(G-1-c.x), y:c.y };                // 左右對稱的另一張
-      if (Math.random() < 0.8 && layer.length < want && Math.abs(m.x-c.x) >= 1 && fits(m)) layer.push(m);
+    const fits = c => c.x>=-0.01 && c.y>=-0.01 && c.x<=G-0.99 && c.y<=G-0.99 && inShape(c.x,c.y) && visibleEnough(c);
+    const pairs = [];
+    for (let y=oy; y<=G-1; y+=1) for (let x=ox; x<=mid+0.01; x+=1){
+      const a = {x, y}, b = {x:G-1-x, y};
+      if (!fits(a)) continue;
+      if (Math.abs(b.x-a.x) < 0.01) pairs.push([a]);
+      else if (fits(b)) pairs.push([a,b]);
     }
-    if (!layer.length) continue;
+    if (pairs.length < 2) continue;
+    // 張數超過所需時，從離中心最遠的拿掉，形狀仍然對稱
+    pairs.sort((p,q)=> Math.hypot(p[0].x-mid,p[0].y-mid) - Math.hypot(q[0].x-mid,q[0].y-mid));
+    const layerMax = 6 + rand(9);   // 每層 6~14 張，從中心往外取，保持小而完整的形狀
+    for (const pr of pairs){ if (count + layer.length + pr.length > goal || layer.length + pr.length > layerMax) break; layer.push(...pr); }
+    if (!layer.length) break;
     layer.forEach(c=>subcells(c).forEach(k=>seen.add(k)));
     gen.push(layer); count += layer.length;
   }
