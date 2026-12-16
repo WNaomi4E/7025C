@@ -1160,6 +1160,19 @@ window.addEventListener('message', e=>{
   if(typeof d.score==='number' && isFinite(d.score)) lastRoundScore=Math.max(lastRoundScore??0, Math.round(d.score));
   if(!claimReady){ setClaimReady(true); toast(t('game.claimReady')); }
 });
+// 遊戲內頂欄切換中/EN → 同步整個網站語言
+window.addEventListener('message', e=>{
+  const d=e.data;
+  if(!d || d.type!=='club-lang' || (d.lang!=='zh'&&d.lang!=='en') || d.lang===lang || !isGameOpen()) return;
+  const ifr=document.querySelector('#gameFrame iframe');
+  if(!ifr || e.source!==ifr.contentWindow) return;
+  lang=d.lang; saveLang(); applyStaticI18n(); render();
+  const g=GAMES.find(x=>x.id===claimGameId);
+  if(g){ document.getElementById('gTitle').textContent=gname(g); ifr.title=gname(g); }
+  if(claimGameId) document.getElementById('gBest').textContent=t('game.best')+' '+(S.best[claimGameId]||0);
+  setClaimReady(claimReady);
+  renderMiniQueue();
+});
 function closeGameFrameOnly(){
   clearTimeout(claimFallbackTimer); claimReady=false;
   const frame=document.getElementById('gameFrame'); if(frame) frame.innerHTML='';
