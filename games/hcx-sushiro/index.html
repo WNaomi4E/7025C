@@ -309,7 +309,10 @@
     transition:filter .12s, opacity .2s;
   }
   .card svg{width:92%;height:92%;filter:none;}
-  .card.locked{filter:brightness(.58) saturate(.7);}
+  /* 被壓住的牌：底色變灰、圖案變淡（文字保留），只讓能點的牌跳出來 */
+  .card.locked{filter:none;background:#cdbfa8;box-shadow:0 2px 0 #a8977c;}
+  .card.locked svg image{opacity:.4;filter:grayscale(.6);}
+  .card.locked svg text{fill:#5b4636;}
   .card .veil{display:none;}
   .card.shake{animation:shake .22s ease;}
   @keyframes shake{0%,100%{translate:0}25%{translate:-3px 0}75%{translate:3px 0}}
@@ -496,8 +499,15 @@ const PATTERNS = [
 const OFFSETS = [[0,0],[1,1],[0,1],[1,0]];
 
 /* 產生所有牌的位置：x,y 以「張」為單位；主牌區 7×7，牌堆在下方 */
+const gridSize = level => level === 1 ? 7 : 5;
+/* 牌堆放兩側還是下方：哪種能讓牌更大就用哪種 */
+function pickSidePiles(level, w, h){
+  const G = gridSize(level);
+  const side = Math.min(w/(G+2.3), h/G), bottom = Math.min(w/G, h/(G+1.35));
+  return side > bottom;
+}
 function makeLayout(cfg, level, sidePiles){
-  const G = level === 1 ? 7 : 6;   // 主牌區格數（第 2 關起 6×6，牌才夠大）
+  const G = gridSize(level);   // 主牌區格數（第 2 關起 5×5，牌才夠大；難度靠層數）
   const slots = [];
   const layers = [];
   let total = 0, L = 0;
@@ -643,7 +653,7 @@ function startLevel(level){
   const cfg = levelCfg(level);
   const pool = level === 1 ? EASY_TYPES.slice() : shuffleArr(ALL_TYPES.slice()).slice(0, cfg.kinds);
   const sr = stageEl.getBoundingClientRect();
-  const cards = makeLayout(cfg, level, sr.width > sr.height*0.95).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, state:'board' }));
+  const cards = makeLayout(cfg, level, pickSidePiles(level, sr.width, sr.height)).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, state:'board' }));
   linkCovers(cards);
   assignTypes(cards, cfg, pool);
   Game.cards = cards;
@@ -671,7 +681,7 @@ function startLevel(level){
 /* 依舞台大小計算牌的像素尺寸，置中 */
 function layoutBoard(){
   const r = stageEl.getBoundingClientRect();
-  const pad = 10;
+  const pad = 6;
   // 依牌堆「實際」範圍縮放，而不是固定 7×7，牌才會夠大
   const b = Game.bounds;
   const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
