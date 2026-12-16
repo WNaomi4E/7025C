@@ -393,7 +393,7 @@
       <div class="gooseBig" id="startGoose"></div>
       <div class="title">郎了個郎</div>
       <div class="subtitle">三個一樣就消除</div>
-      <p>點沒被壓住的壽司放進托盤，<br>托盤裡任意 3 個一樣就消除；托盤塞滿就輸了。<br>第 2 關起難度大增，記得善用道具！</p>
+      <p>點沒被壓住的壽司放進托盤，<br>托盤裡任意 3 個一樣就消除；托盤塞滿就輸了。<br>共 5 關，一關比一關難，記得善用道具！</p>
       <button class="btn" id="btnStart">開始遊戲</button>
     </div>
   </div>
@@ -438,6 +438,7 @@
 const TILE = id => window.langMatchTile(id);
 const ALL_TYPES = window.langMatchIds.slice();
 const EASY_TYPES = ['salmon','tamago','ebi'];
+const MAX_LEVEL = 5;   // 共五關
 
 /* ---------- 音效 ---------- */
 const Sound = (()=>{
@@ -473,15 +474,16 @@ function shuffleArr(a){ for (let i=a.length-1;i>0;i--){ const j=rand(i+1); [a[i]
    第 2 關起：14+ 種、十幾層、200+ 張，再加左右兩疊「牌堆」；
    出題時讓托盤長期處在 6 格的高壓狀態，只有找對順序才過得了。 */
 function levelCfg(L){
-  if (L === 1) return { kinds:3, layers:2, target:21, piles:0, cap:4, pNew:0.25 };
-  const k = L - 2;
-  return {
-    kinds: Math.min(14 + k*2, ALL_TYPES.length),
-    layers: 16,                           // 主牌區最多疊幾層
-    piles: Math.min(12 + k*2, 24),        // 每邊牌堆張數
-    cap: 6,
-    pNew: Math.min(0.8 + k*0.04, 0.92),
+  /* 共 5 關，難度一關一關往上加（第 2 關有點挑戰但不會太難）
+     kinds：種類數　piles：每邊牌堆張數　cap/pNew：出題時托盤壓力 */
+  const T = {
+    1: { kinds:3,  piles:0,  cap:4, pNew:0.25 },
+    2: { kinds:8,  piles:6,  cap:4, pNew:0.35 },
+    3: { kinds:9,  piles:8,  cap:4, pNew:0.40 },
+    4: { kinds:10, piles:10, cap:4, pNew:0.48 },
+    5: { kinds:11, piles:12, cap:5, pNew:0.50 },
   };
+  return Object.assign({ layers: L === 1 ? 2 : 16 }, T[Math.min(Math.max(L,1),5)]);
 }
 
 /* ---------- 每層的對稱圖案 ----------
@@ -756,7 +758,7 @@ function renderHold(){
 function updateHUD(){
   const left = Game.cards.filter(c=>c.state !== 'gone').length;
   document.getElementById('leftTxt').textContent = left;
-  document.getElementById('levelTxt').textContent = '第 '+Game.level+' 關';
+  document.getElementById('levelTxt').textContent = '第 '+Game.level+'/'+MAX_LEVEL+' 關';
   const T = Game.tools;
   [['move','toolMove','moveCount'],['undo','toolUndo','undoCount'],['shuffle','toolShuffle','shuffleCount'],['add','toolAdd','addCount']]
     .forEach(([k,btn,badge])=>{
@@ -858,7 +860,10 @@ function onWin(){
   Sound.win(); vibrate([20,40,20,40,60]);
   document.getElementById('winLevel').textContent = Game.level;
   document.getElementById('winTime').textContent = Math.round((Date.now()-Game.startTime)/1000)+'s';
-  document.getElementById('winTip').textContent = Game.level === 1 ? '熱身完畢！下一關才是真正的挑戰。' : '壽司全部收完，太厲害了！';
+  const last = Game.level >= MAX_LEVEL;
+  document.getElementById('winTip').textContent = last ? '五關全部通關，你是壽司郎達人！' : Game.level === 1 ? '熱身完畢！下一關開始有點挑戰。' : '壽司全部收完，太厲害了！';
+  document.querySelector('#win h2').textContent = last ? '全部通關！' : '過關！';
+  document.getElementById('btnNext').textContent = last ? '從第 1 關再玩' : '下一關';
   document.getElementById('win').classList.add('show');
   confetti();
 }
@@ -975,7 +980,7 @@ const show = id => document.getElementById(id).classList.add('show');
 document.getElementById('btnStart').addEventListener('click', ()=>{ hide('start'); Sound.toggle(Sound.on); startLevel(1); });
 document.getElementById('btnRetry').addEventListener('click', ()=>{ hide('lose'); if (Game.stuck) postScore(); startLevel(Game.level); });
 document.getElementById('btnContinue').addEventListener('click', ()=>{ hide('lose'); toast('選一個道具救場！'); });
-document.getElementById('btnNext').addEventListener('click', ()=>{ hide('win'); startLevel(Game.level+1); });
+document.getElementById('btnNext').addEventListener('click', ()=>{ hide('win'); startLevel(Game.level >= MAX_LEVEL ? 1 : Game.level+1); });
 document.getElementById('btnHomeLose').addEventListener('click', ()=>{ hide('lose'); if (Game.stuck) postScore(); show('start'); });
 document.getElementById('btnHomeWin').addEventListener('click', ()=>{ hide('win'); show('start'); });
 document.getElementById('btnRestart').addEventListener('click', ()=>{
