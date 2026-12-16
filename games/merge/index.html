@@ -210,6 +210,23 @@
     background:#F9EDDD;border:1px solid #E9D5B9;border-bottom-width:2px;
     border-radius:5px;padding:1px 5px;color:#6B4A32;
   }
+  /* ---------- 倒计时 ---------- */
+  .timer-pill{
+    position:absolute;top:9px;right:9px;
+    display:flex;align-items:baseline;gap:3px;
+    padding:4px 10px 5px;border-radius:999px;
+    background:rgba(255,253,249,.94);
+    border:1.5px solid var(--line);
+    font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    pointer-events:none;
+    box-shadow:0 3px 10px -6px rgba(74,55,40,.6);
+    transition:background .2s ease,color .2s ease,border-color .2s ease;
+  }
+  .timer-pill b{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:0;transition:color .2s ease;}
+  .timer-pill.low{background:#FFF1EC;border-color:var(--red);color:var(--red-deep);}
+  .timer-pill.low b{color:var(--red-deep);}
+
   [hidden]{display:none !important;}
 
   /* ---------- responsive ---------- */
@@ -249,6 +266,7 @@
   <div class="game">
     <div class="stage" id="stage">
       <canvas id="cv" aria-label="合成大寿司游戏区"></canvas>
+      <div class="timer-pill" id="timerPill">剩余 <b id="timeLeft">120</b> 秒</div>
       <div class="overlay show" id="ov">
         <div class="ov-card">
           <h2 id="ovTitle">合成大寿司</h2>
@@ -256,7 +274,7 @@
           <ul class="rules" id="ovRules">
             <li>食材会<b>自动匀速下落</b>，左右移动把它摆好</li>
             <li>两个<b>相同</b>的食材碰在一起就升级，越大越值钱</li>
-            <li>堆过红色虚线就收摊，先挑个火候吧</li>
+            <li>每局 <b>120 秒</b>，堆过红色虚线也会提前收摊</li>
           </ul>
           <div class="diff" id="ovDiff">
             <button class="diff-btn" data-diff="easy">轻松<small>慢速</small></button>
@@ -317,6 +335,7 @@
   var OVER_HOLD = 1.2;       // 越线持续多久判定失败
   var FALL_STEP = 4;         // 下落检测步进（px）
   var FLOOR_PAD = 5;         // 底部留白，食材不贴边
+  var ROUND_TIME = 120;      // 每局时长（秒）：时间到或堆满都算一局结束
 
   var INK = '#241C17';
 
@@ -428,6 +447,8 @@
   var el = {
     score: document.getElementById('sScore'),
     best: document.getElementById('sBest'),
+    timeLeft: document.getElementById('timeLeft'),
+    timePill: document.getElementById('timerPill'),
     ov: document.getElementById('ov'),
     ovTitle: document.getElementById('ovTitle'),
     ovSub: document.getElementById('ovSub'),
@@ -468,6 +489,8 @@
   var state = 'ready';     // ready | playing | over
   var diffKey = 'normal';
   var overTimer = 0;
+  var timeLeft = ROUND_TIME;
+  var timeShown = -1;
   var aimX = W / 2;
   var fastDrop = false;
   var lastT = 0;
@@ -799,6 +822,8 @@
     mergeQueue.length = 0;
     score = 0;
     overTimer = 0;
+    timeLeft = ROUND_TIME;
+    timeShown = -1;
     noRoom = false;
     acc = 0;
     fastDrop = false;
@@ -807,16 +832,18 @@
     syncUI();
     spawnCurrent();
     state = 'playing';
+    updateTimer();
     stage.classList.remove('danger');
     hideOverlay();
   }
 
-  function gameOver() {
+  function gameOver(reason) {
+    if (state !== 'playing') return;
     state = 'over';
     try{if(window.parent!==window)window.parent.postMessage({type:'sushi:round-end',score:score},'*')}catch(e){}
     if (score > best) { best = score; writeBest(best); }
     syncUI();
-    showOver();
+    showOver(reason);
     blip(180, 0.4, 'sine', 0.05);
   }
 
@@ -829,9 +856,10 @@
     el.ov.classList.add('show');
   }
 
-  function showOver() {
-    el.ovTitle.textContent = '收摊啦';
-    el.ovSub.innerHTML = '本局得分 <b>' + score + '</b>　最高 <b>' + best + '</b>';
+  function showOver(reason) {
+    el.ovTitle.textContent = reason === 'time' ? '时间到' : '收摊啦';
+    el.ovSub.innerHTML = (reason === 'time' ? '120 秒到，本局结束<br>' : '盘子堆满啦<br>') +
+      '本局得分 <b>' + score + '</b>　最高 <b>' + best + '</b>';
     el.ovRules.hidden = true;
     el.ovDiff.hidden = false;
     el.ovBtn.textContent = '再来一局';
@@ -846,6 +874,15 @@
   function syncUI() {
     el.score.textContent = score;
     el.best.textContent = Math.max(best, score);
+  }
+
+  /* 倒计时显示：只在整秒变化时改 DOM */
+  function updateTimer() {
+    var s = Math.max(0, Math.ceil(timeLeft));
+    if (s === timeShown) return;
+    timeShown = s;
+    el.timeLeft.textContent = s;
+    el.timePill.classList.toggle('low', s <= 10);
   }
 
   /* =========================================================
@@ -1048,6 +1085,15 @@
      主循环
      ========================================================= */
   function stepGame(dt) {
+    /* 固定时长：时间到即结束本局 */
+    timeLeft -= dt;
+    if (timeLeft <= 0) {
+      timeLeft = 0;
+      updateTimer();
+      gameOver('time');
+      return;
+    }
+    updateTimer();
     updateFall(dt);
 
     acc += dt;
@@ -1251,6 +1297,7 @@
         sparks: sparks.length,
         rings: rings.length,
         over: Math.round(overTimer * 100) / 100,
+        time: Math.round(timeLeft * 10) / 10,
         top: balls.length ? Math.min.apply(null, balls.map(function (b) { return Math.round(b.y - b.r); })) : null,
         nan: balls.some(function (b) { return !isFinite(b.x) || !isFinite(b.y); })
       };
