@@ -1258,3 +1258,7 @@ main{padding-bottom:42px}
 .gcard { padding:0; min-width:0; --card:#fffbf6; }
 .gcard .gcover-shade { background:linear-gradient(to bottom, transparent 84%, var(--card) 100%); pointer-events:none; }
 .gcard .ginfo { background:var(--card); }
+/* 結算頁：遊戲 iframe 清空後不再佔位，結算卡置中且不被裁切 */
+.g-frame:empty{display:none}
+.g-body{justify-content:flex-start}
+.g-body>.res{margin:auto 0}

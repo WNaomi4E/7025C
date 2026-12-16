@@ -319,11 +319,11 @@
   .slot .tile svg{width:92%;height:92%;}
   #holdRow{
     height:46px;margin:0 0 6px;
-    display:flex;justify-content:center;align-items:center;gap:6px;
+    display:none;justify-content:center;align-items:center;gap:6px;
     border-radius:12px;border:2px dashed rgba(91,58,41,.28);
     position:relative;
   }
-  #holdRow:empty::before{content:"移出區";font-size:12px;font-weight:800;color:rgba(91,58,41,.4);}
+  #holdRow.has{display:flex;}
   #holdRow .hold{
     width:42px;height:42px;border-radius:9px;border:2px solid #5b3a29;
     background:linear-gradient(160deg,#fffdf8,#f3eadb);
@@ -331,7 +331,13 @@
     animation:tileIn .16s cubic-bezier(.34,1.56,.64,1);
   }
   #holdRow .hold svg{width:92%;height:92%;}
-  #tools{gap:7px;}
+  #tools{gap:7px;margin-top:6px;}
+  .tool{height:40px;}
+  body.sr-hcx #phone #stage{margin-top:6px;}
+  #scaleDeco{display:none;}
+  #topBar{padding-top:6px;padding-bottom:2px;}
+  .topPill,.iconbtn{height:30px;}
+  .iconbtn{width:30px;}
   .tool{flex:1 1 0;min-width:0;max-width:88px;font-size:12px;}
   .gooseBig svg{width:100%;height:100%;display:block;}
   #btnContinue{display:none;}
@@ -490,14 +496,15 @@ const PATTERNS = [
 const OFFSETS = [[0,0],[1,1],[0,1],[1,0]];
 
 /* 產生所有牌的位置：x,y 以「張」為單位；主牌區 7×7，牌堆在下方 */
-function makeLayout(cfg, level){
+function makeLayout(cfg, level, sidePiles){
+  const G = level === 1 ? 7 : 6;   // 主牌區格數（第 2 關起 6×6，牌才夠大）
   const slots = [];
   const layers = [];
   let total = 0, L = 0;
   const mainTarget = cfg.target - cfg.piles*2;
   while (total < mainTarget && L < 30){
     const [ox,oy] = L===0 ? [0,0] : OFFSETS[L % OFFSETS.length];
-    const C = ox ? 6 : 7, R = oy ? 6 : 7;
+    const C = ox ? G-1 : G, R = oy ? G-1 : G;
     let cells;
     for (let tries=0; tries<20; tries++){
       let test;
@@ -523,8 +530,16 @@ function makeLayout(cfg, level){
 
   /* 左右牌堆（從第 2 關起） */
   for (let k=0;k<cfg.piles;k++){
-    slots.push({ x:k*0.12,     y:7.35, layer:100+k, pile:true });
-    slots.push({ x:6-k*0.12,   y:7.35, layer:100+k, pile:true });
+    if (sidePiles){
+      // 舞台偏寬：牌堆放在左右兩側（直向疊）
+      const y0 = Math.max(0, (G - 1 - (cfg.piles-1)*0.12) / 2);
+      slots.push({ x:-1.15, y:y0+k*0.12, layer:100+k, pile:true });
+      slots.push({ x:G+0.15, y:y0+k*0.12, layer:100+k, pile:true });
+    } else {
+      // 舞台偏高：牌堆放在下方（橫向疊）
+      slots.push({ x:k*0.12,       y:G+0.35, layer:100+k, pile:true });
+      slots.push({ x:G-1-k*0.12,   y:G+0.35, layer:100+k, pile:true });
+    }
   }
 
   /* 張數要是 3 的倍數：從最上層對稱地拿掉 1~2 張 */
@@ -627,11 +642,15 @@ function startLevel(level){
 
   const cfg = levelCfg(level);
   const pool = level === 1 ? EASY_TYPES.slice() : shuffleArr(ALL_TYPES.slice()).slice(0, cfg.kinds);
-  const cards = makeLayout(cfg, level).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, state:'board' }));
+  const sr = stageEl.getBoundingClientRect();
+  const cards = makeLayout(cfg, level, sr.width > sr.height*0.95).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, state:'board' }));
   linkCovers(cards);
   assignTypes(cards, cfg, pool);
   Game.cards = cards;
-  Game.bounds = { w:7, h: cfg.piles ? 8.35 : 7 };
+  Game.bounds = {
+    minX: Math.min(...cards.map(c=>c.x)), maxX: Math.max(...cards.map(c=>c.x)) + 1,
+    minY: Math.min(...cards.map(c=>c.y)), maxY: Math.max(...cards.map(c=>c.y)) + 1,
+  };
 
   boardEl.innerHTML = '';
   cards.forEach(card=>{
@@ -652,9 +671,12 @@ function startLevel(level){
 /* 依舞台大小計算牌的像素尺寸，置中 */
 function layoutBoard(){
   const r = stageEl.getBoundingClientRect();
-  const pad = 12;
-  const S = Math.floor(Math.min((r.width-pad*2)/Game.bounds.w, (r.height-pad*2)/Game.bounds.h, 74));
-  const ox = (r.width - Game.bounds.w*S)/2, oy = (r.height - Game.bounds.h*S)/2;
+  const pad = 10;
+  // 依牌堆「實際」範圍縮放，而不是固定 7×7，牌才會夠大
+  const b = Game.bounds;
+  const bw = b.maxX - b.minX, bh = b.maxY - b.minY;
+  const S = Math.floor(Math.min((r.width-pad*2)/bw, (r.height-pad*2)/bh, 96));
+  const ox = (r.width - bw*S)/2 - b.minX*S, oy = (r.height - bh*S)/2 - b.minY*S;
   const inset = Math.max(1, Math.round(S*0.03));
   Game.cards.forEach(c=>{
     const el = c.el; if (!el) return;
@@ -694,6 +716,7 @@ function renderTray(animIdx=-1){
 
 function renderHold(){
   holdEl.innerHTML = '';
+  holdEl.classList.toggle('has', Game.hold.length > 0);
   Game.hold.forEach(c=>{
     const h = document.createElement('div');
     h.className = 'hold';
