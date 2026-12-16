@@ -5,7 +5,7 @@
   const names={
     salmon:'三文魚', toro:'吞拿魚腩', unagi:'鰻魚', tamago:'玉子', ebi:'鮮蝦', hotate:'帆立貝',
     nasu:'味噌茄子', negitoro:'吞拿魚蓉', ikura:'三文魚籽', chawan:'茶碗蒸', ebifry:'炸蝦',
-    fries:'雞軟骨薯條', crepe:'千層蛋糕', pudding:'布丁', matcha:'抹茶卷蛋糕', tea:'綠茶'
+    fries:'雞軟骨薯條', crepe:'千層蛋糕', pudding:'布丁', ramen:'拉麵', tea:'綠茶'
   };
   const cache=new Map();
   const ink='#60362b';
@@ -123,14 +123,18 @@
         c.fillStyle='#8e4a22';c.fill();
         oval(32,12,3,3,'#e2414b',null);
         break;
-      case 'matcha':   // 抹茶卷蛋糕：綠色螺旋切面 + 白忌廉 + 番薯粒
-        oval(32,43,24,4.5,'#f3efe6');
-        oval(32,26,17,16,'#6aa63a');
-        c.beginPath();
-        for(let t=0;t<=Math.PI*5;t+=0.15){const r=1.2+t*1.05;const x=32+Math.cos(t)*r, y=26+Math.sin(t)*r*0.95; t===0?c.moveTo(x,y):c.lineTo(x,y);}
-        c.strokeStyle='#fff6df';c.lineWidth=3;c.stroke();c.lineWidth=1.8;
-        oval(32,26,17,16,'transparent');
-        oval(47,13,4,3.4,'#f2a93b','#b8701f');
+      case 'ramen':    // 拉麵：黑碗紅邊 + 黃麵 + 叉燒 + 半隻蛋 + 紫菜 + 筷子
+        box(46,6,4,26,2,'#d9a35b');                       // 紫菜後的筷子
+        c.beginPath();c.moveTo(8,24);c.lineTo(56,24);c.quadraticCurveTo(54,46,32,46);c.quadraticCurveTo(10,46,8,24);c.closePath();
+        c.fillStyle='#2b2a30';c.fill();c.strokeStyle=ink;c.stroke();
+        line([[12,31],[52,31]],'#d8312b',2.4);
+        oval(32,24,24,7,'#e9b46a');                        // 湯
+        for(const x of [16,21,26])line([[x,20],[x+3,26],[x+1,29]],'#ffd86b',2.2);   // 麵
+        box(37,9,9,15,1.5,'#2c3a30');                      // 紫菜
+        oval(30,21,7,4.5,'#a8643a');oval(30,21,4,2.4,'#e7b48c',null);  // 叉燒
+        oval(43,25,5,3.6,'#ffffff');oval(43,25,2.4,1.8,'#f6a623',null); // 蛋
+        for(const [x,y] of [[22,25],[36,26],[25,22]])oval(x,y,1.4,1,'#5aa34a',null);  // 蔥
+        line([[20,4],[50,22]],'#b97a3a',2.4);line([[24,3],[54,20]],'#b97a3a',2.4);     // 筷子
         break;
       case 'tea':      // 高身茶杯 + 鮮綠茶
         box(19,12,26,32,6,'#f1eadb');
