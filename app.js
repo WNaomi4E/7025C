@@ -144,16 +144,15 @@ function applyStaticI18n(){
 const BUILD='20261216d';
 /* 原版遊戲：iframe 原樣載入，玩法不改动 */
 const GAMES = [
-  {id:'sushi-hop', name:'壽司跳一跳', en:'Sushi Plate Hop', desc:'按住蓄力，鬆手跳到下一個餐盤。', enDesc:'Hold to charge and release to hop to the next plate.', icon:'跳', c1:'#D98C3F', c2:'#A96528', tag:'時機/Timing', drop:['握壽司'], base:150, src:'games/sushi-hop/index.html', img:'assets/sushi/u5.jpg'},
-  {id:'stack',  name:'壽司消消樂（Q版）', en:'Sushi Stack (Cartoon)', desc:'三張同款就消除，羊了个羊式challenge。', enDesc:'Match three identical tiles to clear them all.', icon:'消', c1:'#C0392B', c2:'#8E2B20', tag:'三消/Match', drop:['握壽司','卷物'], base:180, src:'games/stack/index.html', img:'assets/sushi/u1.jpg'},
-  {id:'merge',  name:'合成大壽司', en:'Sushi Merge', desc:'相同食材碰撞升級，合成大拼盤。', enDesc:'Merge identical ingredients into a giant sushi platter.', icon:'合', c1:'#D98C3F', c2:'#A96528', tag:'合成/Merge', dropPlate:['gold','black'], base:160, src:'games/merge/index.html', img:'assets/sushi/u2.jpg'},
-  {id:'master', name:'一日店長', en:'Sushi Master', desc:'捏一貫好壽司，招待今天的客人。', enDesc:'Make great sushi and serve today’s guests.', icon:'店', c1:'#B81D23', c2:'#8E1519', tag:'經營/Manage', drop:['熟食','甜品'], base:150, src:'games/sushi-master/index.html', img:'assets/sushi/s2.webp'},
-  {id:'catchplate',name:'Catch the Sushi（寫實版）', en:'Catch the Sushi (Realistic)', desc:'點壽司收進托盤，三盤同款就消除。', enDesc:'Click sushi into your tray — match three to clear.', icon:'盤', c1:'#2E7D5B', c2:'#1E5E42', tag:'三消/Match', drop:['握壽司','卷物'], base:160, src:'games/hcx-sushiro/index.html', img:'assets/sushi/s5.jpg'},
-  {id:'catch',  name:'壽司大捕撈', en:'Sushi Catch', desc:'落筷夾對壽司，小心炸彈扣時間。', enDesc:'Catch the right sushi, avoid bombs that cost time.', icon:'撈', c1:'#E9A23B', c2:'#C97A1E', tag:'反應/Reflex', drop:['刺身'], base:150, src:'games/wasabi/catch.html', img:'assets/sushi/u3.jpg'},
-  {id:'kitchen',name:'壽司小廚房', en:'Sushi Kitchen', desc:'當個板前，按訂單捏出壽司。', enDesc:'Be the chef — make sushi to fulfil orders.', icon:'廚', c1:'#7C6BB0', c2:'#58498A', tag:'經營/Chef', drop:['熟食','甜品'], base:140, src:'games/sushiro-play/kitchen.html', img:'assets/sushi/s4.jpg'},
-  {id:'wasabi', name:'芥末剛剛好', en:'Wasabi Perfect', desc:'指針入綠點就擠，考你時機。', enDesc:'Hit the button when the needle enters the green zone.', icon:'芥', c1:'#7FB069', c2:'#4E7C3A', tag:'時機/Timing', drop:['軍艦'], base:120, src:'games/wasabi/index.html', img:'assets/sushi/s6.jpg'},
-  {id:'carousel',name:'迴轉抓壽司', en:'Carousel Catch', desc:'看準顧客想吃的，從輸送帶抓對那盤。', enDesc:'Grab the plate customers want off the conveyor belt.', icon:'迴', c1:'#4A90A4', c2:'#2E6B7C', tag:'反應/Reflex', drop:['握壽司'], base:150, src:'games/sushiro-play/catch.html', img:'assets/sushi/u4.jpg'},
-  {id:'checkout',name:'疊盤子結帳', en:'Plate Checkout', desc:'算對客人吃掉的盤子，準時結帳。', enDesc:'Count the plates and check out correctly.', icon:'帳', c1:'#3F8A6B', c2:'#276A4E', tag:'心算/Math', dropPlate:['gold','black'], base:140, src:'games/sushiro-play/checkout.html', img:'assets/sushi/u6.jpg'},
+  {coverClass:'atlas-sushi-hop', id:'sushi-hop', name:'壽司跳一跳', en:'Sushi Plate Hop', desc:'按住蓄力，鬆手跳到下一個餐盤。', enDesc:'Hold to charge and release to hop to the next plate.', icon:'跳', c1:'#D98C3F', c2:'#A96528', tag:'時機/Timing', drop:['握壽司'], base:150, src:'games/sushi-hop/index.html', img:'assets/game-covers/q-collection.webp'},
+  {id:'catchplate',name:'郎了個郎', en:'Sushi Match', desc:'點壽司收進托盤，三盤同款就消除。', enDesc:'Click sushi into your tray — match three to clear.', icon:'盤', c1:'#2E7D5B', c2:'#1E5E42', tag:'三消/Match', drop:['握壽司','卷物'], base:160, src:'games/hcx-sushiro/index.html', img:'assets/game-covers/lang-match-v2.webp'},
+  {id:'merge',  name:'合成大壽司', en:'Sushi Merge', desc:'讓兩個相同的角色碰在一起，合成更大的壽司。', enDesc:'Drop matching characters together to merge them into a larger sushi.', icon:'合', c1:'#D98C3F', c2:'#A96528', tag:'合成/Merge', dropPlate:['gold','black'], base:160, src:'games/merge/index.html', img:'assets/game-covers/merge-explained.webp'},
+  {coverClass:'atlas-master', id:'master', name:'樓下壽司店', en:'Downstairs Sushi Shop', desc:'捏一貫好壽司，招待今天的客人。', enDesc:'Make great sushi and serve today’s guests.', icon:'店', c1:'#B81D23', c2:'#8E1519', tag:'經營/Manage', drop:['熟食','甜品'], base:150, src:'games/sushi-master/index.html', img:'assets/game-covers/q-collection.webp'},
+  {coverClass:'atlas-catch', id:'catch',  name:'壽司大捕撈', en:'Sushi Catch', desc:'落筷夾對壽司，小心炸彈扣時間。', enDesc:'Catch the right sushi, avoid bombs that cost time.', icon:'撈', c1:'#E9A23B', c2:'#C97A1E', tag:'反應/Reflex', drop:['刺身'], base:150, src:'games/wasabi/catch.html', img:'assets/game-covers/q-collection.webp'},
+  {coverClass:'atlas-kitchen', id:'kitchen',name:'胡鬧壽司', en:'Sushi Kitchen Chaos', desc:'當個板前，按訂單捏出壽司。', enDesc:'Be the chef — make sushi to fulfil orders.', icon:'廚', c1:'#7C6BB0', c2:'#58498A', tag:'經營/Chef', drop:['熟食','甜品'], base:140, src:'games/sushiro-play/kitchen.html', img:'assets/game-covers/q-collection.webp'},
+  {coverClass:'atlas-wasabi', id:'wasabi', name:'芥末剛剛好', en:'Wasabi Perfect', desc:'指針入綠點就擠，考你時機。', enDesc:'Hit the button when the needle enters the green zone.', icon:'芥', c1:'#7FB069', c2:'#4E7C3A', tag:'時機/Timing', drop:['軍艦'], base:120, src:'games/wasabi/index.html', img:'assets/game-covers/q-collection.webp'},
+  {coverClass:'atlas-carousel', id:'carousel',name:'迴轉抓壽司', en:'Carousel Catch', desc:'看準顧客想吃的，從輸送帶抓對那盤。', enDesc:'Grab the plate customers want off the conveyor belt.', icon:'迴', c1:'#4A90A4', c2:'#2E6B7C', tag:'反應/Reflex', drop:['握壽司'], base:150, src:'games/sushiro-play/catch.html', img:'assets/game-covers/q-collection.webp'},
+  {coverClass:'atlas-checkout', id:'checkout',name:'疊盤子結帳', en:'Plate Checkout', desc:'算對客人吃掉的盤子，準時結帳。', enDesc:'Count the plates and check out correctly.', icon:'帳', c1:'#3F8A6B', c2:'#276A4E', tag:'心算/Math', dropPlate:['gold','black'], base:140, src:'games/sushiro-play/checkout.html', img:'assets/game-covers/q-collection.webp'},
 ];
 
 const PLATES = {
@@ -398,13 +397,13 @@ function renderHome(){
     box.innerHTML = `<div class="empty"><div class="empty-ico">號</div><div class="empty-tx"><b>${lang==='en'?'No ticket yet':'還未取號'}</b><span>${t('home.noTicket')}</span></div><button class="btn-primary" onclick="go('queue')">${t('home.takeNow')}</button></div>`;
   }
   document.getElementById('homeGames').innerHTML = GAMES.slice(0,5).map(g=>
-    `<button class="mini" onclick="openGame('${g.id}')"><div class="mini-cover" style="background-image:url(${g.img})"><span class="gico" style="background:linear-gradient(135deg,${g.c1},${g.c2})">${g.icon}</span></div><div class="mini-b"><div class="gn">${splitName(gname(g)).base}</div><div class="gd">${splitName(gname(g)).tag?`<i>${splitName(gname(g)).tag}</i>`:''}${t('game.best')} ${S.best[g.id]||0}</div></div></button>`).join('');
+    `<button class="mini" onclick="openGame('${g.id}')"><div class="mini-cover ${g.coverClass||''}" style="background-image:url(${g.img})"><span class="gico" style="background:linear-gradient(135deg,${g.c1},${g.c2})">${g.icon}</span></div><div class="mini-b"><div class="gn">${splitName(gname(g)).base}</div><div class="gd">${splitName(gname(g)).tag?`<i>${splitName(gname(g)).tag}</i>`:''}${t('game.best')} ${S.best[g.id]||0}</div></div></button>`).join('');
   document.getElementById('homeLog').innerHTML = S.log.length? S.log.slice(0,4).map(logRow).join('') : `<div class="log-row"><div class="log-tx"><b>${t('home.noLog')}</b><span>${t('home.noLogSub')}</span></div></div>`;
 }
 /* 「壽司消消樂（Q版）」→ base 與 tag 分開顯示 */
 function splitName(n){ const m=n.match(/^(.*?)\s*[（(](.+)[）)]\s*$/); return m?{base:m[1],tag:m[2]}:{base:n,tag:''}; }
 function logRow(l){
-  const g=GAMES.find(x=>x.id===l.g)||GAMES[0];
+  const g=GAMES.find(x=>x.id===(l.g==='stack'?'catchplate':l.g))||GAMES[0];
   const d=new Date(l.t);
   return `<div class="log-row"><div class="log-ico" style="color:${g.c2}">${g.icon}</div><div class="log-tx"><b>${gname(g)}${typeof l.score==='number'?` · ${l.score} ${lang==='en'?'pts':'分'}`:''}</b><span>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span></div><div class="log-amt">+${l.coins}</div></div>`;
 }
@@ -432,7 +431,7 @@ function setParty(n){ party=n; renderQueue(); }
 function renderGames(){
   document.getElementById('gameGrid').innerHTML=GAMES.map(g=>
     `<button class="gcard" onclick="openGame('${g.id}')">
-      <div class="gcover" style="background:linear-gradient(135deg,${g.c1},${g.c2})"><img class="gcover-photo" src="${g.img}" alt=""><div class="gcover-shade"></div><span class="badge">${lang==='en'?g.tag.split('/')[1]||g.tag:g.tag.split('/')[0]}</span><span class="gc-icon">${g.icon}</span></div>
+      <div class="gcover" style="background:linear-gradient(135deg,${g.c1},${g.c2})"><div class="gcover-photo ${g.coverClass||''}" style="background-image:url(${g.img})" aria-hidden="true"></div><div class="gcover-shade"></div><span class="badge">${lang==='en'?g.tag.split('/')[1]||g.tag:g.tag.split('/')[0]}</span><span class="gc-icon">${g.icon}</span></div>
       <div class="ginfo"><b>${splitName(gname(g)).base}${splitName(gname(g)).tag?`<i class="gtag">${splitName(gname(g)).tag}</i>`:''}</b><span>${gdesc(g)}</span><div class="gbest">${t('game.best')} ${S.best[g.id]||0} · ${splitName(g.en).base}</div></div>
     </button>`).join('');
 }

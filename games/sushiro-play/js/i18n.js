@@ -344,9 +344,9 @@
       'feature.cashless.body': '结账时支持多种电子支付方式，吃完就走更轻松。',
 
       // 游戏 2：寿司小厨房
-      'game.kitchenShort': '寿司小厨房',
+      'game.kitchenShort': '胡鬧壽司',
       'hud.served': '已出餐',
-      'kitchen.title': '寿司小厨房',
+      'kitchen.title': '胡鬧壽司',
       'kitchen.desc': '操控饭团小厨在厨房里跑来跑去：拿料、切鱼、装盘、出餐，越忙越要稳！',
       'kitchen.help1': '<b>移动</b>：WASD / 方向键；手机和鼠标直接<b>点</b>要去的地方或设施，小厨会自己走过去。可以连续点好几个设施，小厨会按顺序一个个处理。',
       'kitchen.help2': '<b>拿 / 放</b>：空格（或点设施）。上排是食材箱，右下有盘子架、垃圾桶，右侧红色格是<b>出餐口</b>，台面可以临时放东西。',
@@ -697,9 +697,9 @@
       'feature.cashless.title': 'Cashless payment',
       'feature.cashless.body': 'Pay with a range of e-payment options and be on your way.',
 
-      'game.kitchenShort': 'Sushi Kitchen',
+      'game.kitchenShort': 'Sushi Kitchen Chaos',
       'hud.served': 'Served',
-      'kitchen.title': 'Sushi Kitchen',
+      'kitchen.title': 'Sushi Kitchen Chaos',
       'kitchen.desc': 'Run the kitchen as Chef Onigiri: grab, slice, plate and serve — keep calm when it gets hectic!',
       'kitchen.help1': '<b>Move</b> with WASD / arrow keys. On a phone or with a mouse, just <b>tap</b> where you want to go — the chef walks there. Tap several stations in a row and the chef handles them in order.',
       'kitchen.help2': '<b>Pick up / put down</b> with Space (or tap a station). Ingredient crates are along the top; plates and the bin are bottom right; the red tiles are the <b>serving window</b>. Any counter can hold things.',

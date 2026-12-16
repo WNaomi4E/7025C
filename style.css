@@ -346,3 +346,21 @@ select{width:100%;background:var(--card);border:1px solid var(--line);border-rad
 .unlock-card.exit{animation:unlockOut .3s ease forwards}
 @keyframes unlockOut{to{opacity:0;transform:scale(.9) translateY(-20px)}}
 .unlock-ov .uc-count{position:absolute;top:20px;right:20px;color:#fff;font-size:12px;font-weight:700;opacity:.8}
+
+.gcover { height:auto; aspect-ratio:4/3; }
+.gcover-photo { background-position:center; background-size:cover; background-repeat:no-repeat; }
+.gcover-shade { background:linear-gradient(160deg,transparent 45%,rgba(0,0,0,.20)); }
+
+.gcover > .gcover-photo { position:absolute; inset:0; }
+.gcover > .gc-icon { position:absolute; right:8px; bottom:8px; width:32px; height:32px; font-size:20px; border-radius:10px; }
+.atlas-sushi-hop { background-size:302.5070% 303.3520%; background-position:0.2063% 0.2747%; }
+.atlas-master { background-size:302.5070% 303.3520%; background-position:0.2063% 50.0000%; }
+.atlas-catch { background-size:302.5070% 303.3520%; background-position:50.0000% 50.0000%; }
+.atlas-kitchen { background-size:302.5070% 303.3520%; background-position:99.7937% 50.0000%; }
+.atlas-wasabi { background-size:302.5070% 303.3520%; background-position:0.2063% 99.7253%; }
+.atlas-carousel { background-size:302.5070% 303.3520%; background-position:50.0000% 99.7253%; }
+.atlas-checkout { background-size:302.5070% 303.3520%; background-position:99.7937% 99.7253%; }
+
+.gcard { padding:0; min-width:0; --card:#fffbf6; }
+.gcard .gcover-shade { background:linear-gradient(to bottom, transparent 84%, var(--card) 100%); pointer-events:none; }
+.gcard .ginfo { background:var(--card); }

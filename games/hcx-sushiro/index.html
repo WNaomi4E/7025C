@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#8b5e3c">
-<title>SUSHIRO - Catch the Sushi</title>
+<title>SUSHIRO - 郎了個郎</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{
@@ -353,8 +353,8 @@
   <div class="overlay show" id="start">
     <div class="panel">
       <svg class="gooseBig" viewBox="0 0 100 100" id="startGoose"></svg>
-      <div class="title">Catch the Sushi</div>
-      <div class="subtitle">寫實版 · 三個一樣就消除</div>
+      <div class="title">郎了個郎</div>
+      <div class="subtitle">三個一樣就消除</div>
       <p>點最上層的壽司放進下方托盤，<br>湊齊 3 個一樣就會消除；托盤塞滿就輸了。</p>
       <button class="btn" id="btnStart">開始遊戲</button>
     </div>
@@ -390,6 +390,7 @@
     </div>
   </div>
 </div>
+<script src="../shared/lang-match-art.js?v=food-2"></script>
 <script>
 /* =========================================================
    1. 寿司 SVG 素材（写实风格：渐变 + 光影 + 纹理 + 投影）
@@ -491,6 +492,8 @@ function sushiFace(eye){
 }
 
 function sushiSVG(t, opts={}){
+  const artwork=window.langMatchTile?.(t.id);
+  if(artwork)return artwork;
   // t.photo 为透明底 WebP 的 data URL；用 <image> 嵌入，保持 SVG 外壳以沿用卡牌样式
   const src = t.photo || '';
   // 照片是横向 4:3，在 100x100 视窗内等比居中铺满
@@ -1429,7 +1432,7 @@ document.addEventListener('contextmenu', e=>e.preventDefault());
   const asset = name => "https://huangchenxi202409-byte.github.io/SUSHIRO/assets/" + name + ".svg";
   const baseSushiSVG = sushiSVG;
   sushiSVG = function(t, opts={}) {
-    if (!t.zoomTile) return baseSushiSVG(t, opts);
+    if (window.langMatchTile || !t.zoomTile) return baseSushiSVG(t, opts);
     const src = t.photo || "";
     const extra = opts.eye ? sushiFace(opts.eye) : "";
     return '<svg viewBox="0 0 100 100" overflow="hidden" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
