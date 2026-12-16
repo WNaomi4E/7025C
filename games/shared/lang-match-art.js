@@ -4,8 +4,8 @@
 (() => {
   const names={
     salmon:'三文魚', toro:'吞拿魚腩', unagi:'鰻魚', tamago:'玉子', ebi:'鮮蝦', hotate:'帆立貝',
-    nasu:'味噌茄子', negitoro:'吞拿魚蓉', ikura:'三文魚籽', chawan:'茶碗蒸', ebifry:'炸蝦',
-    fries:'雞軟骨薯條', crepe:'千層蛋糕', pudding:'布丁', ramen:'拉麵', tea:'綠茶'
+    tempura:'天婦羅', uni:'海膽', ikura:'三文魚籽', chawan:'茶碗蒸', ebifry:'炸蝦',
+    tako:'章魚燒', crepe:'千層蛋糕', pudding:'布丁', ramen:'拉麵', matcha:'抹茶'
   };
   const cache=new Map();
   const ink='#60362b';
@@ -72,15 +72,26 @@
         oval(32,22,10,6,'#f3e6cf',null);
         oval(26,18,4,2,'#ffffff',null);
         break;
-      case 'nasu':     // 紫色茄子 + 味噌
-        rice(); box(6,13,52,20,9,'#5b2a6e');
-        box(10,16,44,6,3,'#7d4a92',null);
-        oval(32,15,14,5,'#b0712f');
-        oval(28,13,2,1,'#e0aa62',null);
+      case 'tempura':  // 天婦羅拼盤：方竹籃 + 白紙 + 綠紫蘇葉、橙南瓜、金黃炸物
+        box(6,18,52,26,4,'#d9b77a');
+        for(let x=12;x<=52;x+=8)line([[x,19],[x,43]],'#b8935a',1.2);
+        shape([[12,14],[50,12],[54,34],[16,38]],'#fffdf6','#c9b79a');
+        c.save();c.translate(22,24);c.rotate(-.5);oval(0,0,10,6,'#7fbf4a','#4d8a2c');line([[-8,0],[8,0]],'#4d8a2c',1.2);
+          for(const [x,y] of [[-5,-2],[2,3],[5,-3]])oval(x,y,1.6,1.1,'#fff1c4',null);c.restore();
+        c.beginPath();c.arc(40,32,10,Math.PI*1.05,Math.PI*1.95);c.lineTo(40,32);c.closePath();
+        c.fillStyle='#f39a2c';c.fill();c.strokeStyle=ink;c.stroke();
+        c.beginPath();c.arc(40,32,7,Math.PI*1.1,Math.PI*1.9);c.strokeStyle='#ffd27a';c.lineWidth=2;c.stroke();c.lineWidth=1.8;
+        oval(34,36,8,5,'#f2c55a');for(const [x,y] of [[31,35],[36,37],[38,34]])oval(x,y,1.4,1,'#fff1c4',null);
         break;
-      case 'negitoro': // 軍艦：粉紅吞拿魚蓉 + 綠蔥
-        nori(); oval(32,18,17,8,'#f28fa0');
-        for(const [x,y] of [[23,16],[30,13],[37,17],[42,14],[27,20],[35,21]])oval(x,y,2.2,1.6,'#4fae46','#2f7a2b');
+      case 'uni':      // 海膽軍艦：金黃色長條瓣 + 綠葉（和紅橙圓粒的魚籽分開）
+        nori();
+        oval(16,15,6,4,'#6fb34a','#3f7d2c');line([[11,15],[21,15]],'#3f7d2c',1);
+        for(const [x,y,r] of [[22,19,-.35],[29,18,-.12],[36,18,.1],[43,19,.35]]){
+          c.save();c.translate(x,y);c.rotate(r);
+          box(-4,-5,8,10,4,'#f6b72c','#b87a17');
+          line([[0,-3],[0,3]],'#ffd98a',1.4);
+          c.restore();
+        }
         break;
       case 'ikura':    // 軍艦：亮橙紅魚子
         nori();
@@ -102,13 +113,14 @@
         for(let i=0;i<7;i++)oval(15+i*4.5,38-i*3.6,1.6,1.2,'#ffe7a8',null);
         shape([[44,16],[52,7],[56,13],[50,19]],'#e8452f');
         break;
-      case 'fries':    // 紅杯 + 黃薯條 + 雞軟骨
-        for(const [x,r] of [[22,-.2],[27,-.08],[32,0],[37,.1],[42,.2],[30,-.15],[35,.05]]){
-          c.save();c.translate(x,26);c.rotate(r);box(-2,-18,4,20,1.5,'#ffd54a','#b8891c');c.restore();
+      case 'tako':     // 章魚燒：木舟 + 6 粒丸子 + 醬汁 + 白色蛋黃醬 + 青海苔
+        shape([[4,30],[60,30],[54,44],[10,44]],'#e3c08a');line([[8,37],[56,37]],'#c79e5f',1.4);
+        for(const [x,y] of [[16,30],[28,30],[40,30],[52,30],[22,22],[34,22],[46,22]].slice(0,6)){
+          oval(x,y,6.4,6.2,'#d39a52');oval(x,y-2,5.6,3.6,'#6b3416',null);
         }
-        shape([[16,24],[48,24],[44,46],[20,46]],'#d8312b');
-        oval(32,35,5,4,'#fff',null);
-        oval(13,42,5,4,'#c9853d');oval(51,42,5,4,'#c9853d');
+        line([[11,24],[19,20],[25,27],[33,20],[39,27],[47,20],[53,26]],'#ffffff',2.2);
+        for(const [x,y] of [[15,22],[27,19],[37,24],[45,19],[51,24],[21,27]])oval(x,y,1.2,1.2,'#3f8f33',null);
+        for(const [x,y] of [[30,14],[42,15]])shape([[x,y],[x+4,y-2],[x+5,y+1]],'#f5b2a6',null);
         break;
       case 'crepe':    // 三角形千層蛋糕（側面看到層次）
         shape([[8,42],[56,42],[56,22],[18,14]],'#fff6df');
@@ -136,12 +148,14 @@
         for(const [x,y] of [[22,25],[36,26],[25,22]])oval(x,y,1.4,1,'#5aa34a',null);  // 蔥
         line([[20,4],[50,22]],'#b97a3a',2.4);line([[24,3],[54,20]],'#b97a3a',2.4);     // 筷子
         break;
-      case 'tea':      // 高身茶杯 + 鮮綠茶
-        box(19,12,26,32,6,'#f1eadb');
-        oval(32,13,13,4.5,'#5fb83a');
-        box(23,22,18,12,2,'#ffffff',null);
-        c.font='bold 9px sans-serif';c.fillStyle='#b8322a';c.textAlign='center';c.fillText('魚',32,31);
-        line([[28,7],[30,3]],'#c9b79a',1.4);line([[36,7],[38,3]],'#c9b79a',1.4);
+      case 'matcha':   // 抹茶：淺色茶碗 + 鮮綠泡沫 + 竹茶筅
+        c.beginPath();c.moveTo(10,22);c.lineTo(50,22);c.quadraticCurveTo(49,44,30,44);c.quadraticCurveTo(11,44,10,22);c.closePath();
+        c.fillStyle='#e9dcc6';c.fill();c.strokeStyle=ink;c.stroke();
+        line([[13,32],[47,32]],'#b9a37f',1.4);
+        oval(30,22,20,6,'#7cc243');
+        for(const [x,y] of [[22,21],[30,23],[37,20],[26,24]])oval(x,y,2.4,1.2,'#b6e27c',null);
+        box(51,8,5,10,2,'#d9b77a');                         // 茶筅柄
+        for(let k=0;k<5;k++)line([[51.5+k,18],[49+k*2,31]],'#e8cf98',1.2);
         break;
     }
     const image=canvas.toDataURL('image/png');

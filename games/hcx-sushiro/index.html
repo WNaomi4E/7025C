@@ -343,6 +343,10 @@
   .iconbtn{width:30px;}
   .tool{flex:1 1 0;min-width:0;max-width:88px;font-size:12px;}
   .gooseBig svg{width:100%;height:100%;display:block;}
+  .card .pcount{position:absolute;top:-7px;right:-7px;min-width:22px;height:20px;padding:0 5px;border-radius:10px;
+    background:#c8201f;color:#fff;font-size:12px;font-weight:900;line-height:16px;text-align:center;border:2px solid #fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.3);pointer-events:none;}
+  .card{overflow:visible;}
   #btnContinue{display:none;}
   #btnContinue.show{display:block;}
 </style>
@@ -423,7 +427,7 @@
     </div>
   </div>
 </div>
-<script src="../shared/lang-match-art.js?v=food-6"></script>
+<script src="../shared/lang-match-art.js?v=food-9"></script>
 <script>
 /* =========================================================
    郎了個郎 — 羊了個羊式規整疊放
@@ -473,9 +477,8 @@ function levelCfg(L){
   const k = L - 2;
   return {
     kinds: Math.min(14 + k*2, ALL_TYPES.length),
-    layers: Math.min(12 + k*2, 20),
-    target: Math.min(204 + k*24, 300),
-    piles: Math.min(10 + k*2, 16),
+    layers: 16,                           // 主牌區最多疊幾層
+    piles: Math.min(12 + k*2, 24),        // 每邊牌堆張數
     cap: 6,
     pNew: Math.min(0.8 + k*0.04, 0.92),
   };
@@ -499,7 +502,7 @@ const PATTERNS = [
 const OFFSETS = [[0,0],[1,1],[0,1],[1,0]];
 
 /* 產生所有牌的位置：x,y 以「張」為單位；主牌區 7×7，牌堆在下方 */
-const gridSize = level => level === 1 ? 7 : 5;
+const gridSize = level => level === 1 ? 7 : 6;
 /* 牌堆放兩側還是下方：哪種能讓牌更大就用哪種 */
 function pickSidePiles(level, w, h){
   const G = gridSize(level);
@@ -507,73 +510,76 @@ function pickSidePiles(level, w, h){
   return side > bottom;
 }
 function makeLayout(cfg, level, sidePiles){
-  const G = gridSize(level);   // 主牌區格數（第 2 關起 5×5，牌才夠大；難度靠層數）
-  const slots = [];
-  const layers = [];
-  let total = 0, L = 0;
-  const mainTarget = cfg.target - cfg.piles*2;
-  while (total < mainTarget && L < 30){
-    const [ox,oy] = L===0 ? [0,0] : OFFSETS[L % OFFSETS.length];
+  const G = gridSize(level);
+  /* 1) 由上往下一層層放：每張牌至少要露出一角才放得下
+        → 畫面上看到的就是全部，不會點掉一張後突然冒出一堆 */
+  const seen = new Set();
+  const gen = [];
+  let count = 0;
+  for (let n=0; n<cfg.layers; n++){
+    const [ox,oy] = OFFSETS[n % OFFSETS.length];
     const C = ox ? G-1 : G, R = oy ? G-1 : G;
-    let cells;
-    for (let tries=0; tries<20; tries++){
-      let test;
-      if (level === 1){
-        test = L===0 ? (i,j)=> i>=2&&i<C-2&&j>=1&&j<R-1 : (i,j)=> i>=2&&i<C-2&&j>=2&&j<R-2;
-      } else {
+    let test;
+    if (level === 1) test = n===0 ? (i,j)=> i>=2&&i<C-2&&j>=2&&j<R-2 : (i,j)=> i>=1&&i<C-1&&j>=1&&j<R-1;
+    else {
+      // 每層最多鋪滿 55%，避免一層就把下面全部蓋死（底層可以滿）
+      const maxFill = n >= cfg.layers-1 ? 1 : 0.55;
+      for (let tries=0; tries<15; tries++){
         test = PATTERNS[rand(PATTERNS.length)](C,R);
+        let k=0; for (let j=0;j<R;j++) for (let i=0;i<C;i++) if (test(i,j)) k++;
+        if (k >= 3 && k <= C*R*maxFill) break;
       }
-      cells = [];
-      for (let j=0;j<R;j++) for (let i=0;i<C;i++) if (test(i,j)) cells.push([i,j]);
-      const room = mainTarget - total;
-      if (cells.length >= 4 && (level===1 || cells.length <= Math.max(room, 10) + 6)) break;
     }
-    const layer = { L, ox, C, cards: [] };
-    cells.forEach(([i,j])=>{
-      const s = { x:(ox+2*i)/2, y:(oy+2*j)/2, layer:L, i, C };
-      slots.push(s); layer.cards.push(s);
-    });
-    layers.push(layer);
-    total += cells.length; L++;
-    if (level === 1 && L >= cfg.layers) break;
-  }
-
-  /* 左右牌堆（從第 2 關起） */
-  for (let k=0;k<cfg.piles;k++){
-    if (sidePiles){
-      // 舞台偏寬：牌堆放在左右兩側（直向疊）
-      const y0 = Math.max(0, (G - 1 - (cfg.piles-1)*0.12) / 2);
-      slots.push({ x:-1.15, y:y0+k*0.12, layer:100+k, pile:true });
-      slots.push({ x:G+0.15, y:y0+k*0.12, layer:100+k, pile:true });
-    } else {
-      // 舞台偏高：牌堆放在下方（橫向疊）
-      slots.push({ x:k*0.12,       y:G+0.35, layer:100+k, pile:true });
-      slots.push({ x:G-1-k*0.12,   y:G+0.35, layer:100+k, pile:true });
+    const keep = [];
+    for (let j=0;j<R;j++) for (let i=0;i<C;i++){
+      if (!test(i,j)) continue;
+      const s = { x:(ox+2*i)/2, y:(oy+2*j)/2, i, C };
+      const cells = [[0,0],[1,0],[0,1],[1,1]].map(([dx,dy])=> (s.x*2+dx)+','+(s.y*2+dy));
+      if (cells.some(k=>!seen.has(k))) keep.push({s, cells});
     }
+    if (!keep.length) continue;
+    keep.forEach(({cells})=>cells.forEach(k=>seen.add(k)));
+    gen.push(keep.map(k=>k.s)); count += keep.length;
   }
+  const slots = [];
+  gen.forEach((ly, idx)=> ly.forEach(s=>{ s.layer = gen.length-1-idx; slots.push(s); }));
 
-  /* 張數要是 3 的倍數：從最上層對稱地拿掉 1~2 張 */
-  let extra = slots.length % 3;
-  for (let li=layers.length-1; extra>0 && li>=0; li--){
-    const ly = layers[li];
-    const drop = [];
-    if (extra === 1 || extra === 2){
-      // 優先拿掉成對的左右對稱牌；只差 1 張時拿中線上的
-      if (extra % 2 === 1 && ly.C % 2 === 1){
-        const mid = ly.cards.filter(s=>s.i === (ly.C-1)/2);
+  /* 3) 張數補齊：第 1 關沒有牌堆，從最上層對稱拿掉 1~2 張；之後的關卡用牌堆補到總張數 */
+  if (!cfg.piles){
+    let extra = slots.length % 3;
+    const top = Math.max(...slots.map(s=>s.layer));
+    for (let L=top; extra>0 && L>=0; L--){
+      const ly = slots.filter(s=>s.layer===L);
+      const drop = [];
+      if (extra % 2 === 1 && ly.length && ly[0].C % 2 === 1){
+        const mid = ly.filter(s=>s.i === (s.C-1)/2);
         if (mid.length) drop.push(mid[mid.length-1]);
       }
       if (extra - drop.length === 2){
-        const s = ly.cards.find(s=>s.i < (ly.C-1)/2 && ly.cards.some(t=>t.i===ly.C-1-s.i && t.y===s.y));
-        if (s) drop.push(s, ly.cards.find(t=>t.i===ly.C-1-s.i && t.y===s.y));
+        const a = ly.find(s=>s.i < (s.C-1)/2 && ly.some(t=>t.i===s.C-1-s.i && t.y===s.y));
+        if (a) drop.push(a, ly.find(t=>t.i===a.C-1-a.i && t.y===a.y));
+      }
+      if (drop.length === extra){ drop.forEach(d=>slots.splice(slots.indexOf(d),1)); extra = 0; }
+    }
+    while (slots.length % 3) slots.pop();
+    return slots;
+  }
+  let P = cfg.piles*2;
+  while ((slots.length + P) % 3) P++;
+  const nL = Math.ceil(P/2), nR = P - nL;
+  const pile = (n, side) => {
+    const span = sidePiles ? G-1 : G/2 - 1.15;               // 一疊最多能攤開多長
+    const step = n > 1 ? Math.min(0.12, span/(n-1)) : 0;
+    for (let k=0;k<n;k++){
+      if (sidePiles){
+        const y0 = (G - 1 - (n-1)*step) / 2;
+        slots.push({ x: side==='L' ? -1.15 : G+0.15, y:y0+k*step, layer:100+k, pile:side });
+      } else {
+        slots.push({ x: side==='L' ? k*step : G-1-k*step, y:G+0.35, layer:100+k, pile:side });
       }
     }
-    if (drop.length === extra){
-      drop.forEach(d=>{ slots.splice(slots.indexOf(d),1); ly.cards.splice(ly.cards.indexOf(d),1); });
-      extra = 0;
-    }
-  }
-  while (slots.length % 3) slots.pop();   // 理論上用不到的兜底
+  };
+  pile(nL,'L'); pile(nR,'R');
   return slots;
 }
 
@@ -653,7 +659,7 @@ function startLevel(level){
   const cfg = levelCfg(level);
   const pool = level === 1 ? EASY_TYPES.slice() : shuffleArr(ALL_TYPES.slice()).slice(0, cfg.kinds);
   const sr = stageEl.getBoundingClientRect();
-  const cards = makeLayout(cfg, level, pickSidePiles(level, sr.width, sr.height)).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, state:'board' }));
+  const cards = makeLayout(cfg, level, pickSidePiles(level, sr.width, sr.height)).map(s=>({ id:'c'+(uid++), x:s.x, y:s.y, layer:s.layer, pile:s.pile, state:'board' }));
   linkCovers(cards);
   assignTypes(cards, cfg, pool);
   Game.cards = cards;
@@ -703,6 +709,16 @@ function refreshBoard(){
     if (c.state !== 'board'){ c.el.style.display = 'none'; continue; }
     c.el.style.display = '';
     c.el.classList.toggle('locked', !isFree(c));
+  }
+  /* 牌堆最上面那張顯示剩幾張 */
+  for (const side of ['L','R']){
+    const left = Game.cards.filter(c=>c.pile===side && c.state==='board');
+    Game.cards.filter(c=>c.pile===side).forEach(c=>{ const b=c.el.querySelector('.pcount'); if (b) b.remove(); });
+    if (!left.length) continue;
+    const top = left.reduce((a,b)=>b.layer>a.layer?b:a);
+    const b = document.createElement('span');
+    b.className = 'pcount'; b.textContent = '×'+left.length;
+    top.el.appendChild(b);
   }
 }
 
@@ -905,6 +921,7 @@ document.getElementById('toolShuffle').addEventListener('click', ()=>useTool('sh
   if (remain.length < 2){ toast('沒有可打亂的壽司'); return false; }
   const types = shuffleArr(remain.map(c=>c.type));
   remain.forEach((c,i)=>{ c.type = types[i]; c.el.innerHTML = TILE(c.type); });
+  refreshBoard();
   boardEl.animate([{opacity:.3},{opacity:1}], {duration:280});
   toast('已打亂順序');
 }));
@@ -978,7 +995,7 @@ if (window.ResizeObserver) new ResizeObserver(relayout).observe(stageEl);
 
 document.getElementById('startGoose').innerHTML = TILE('salmon');
 document.getElementById('loseGoose').innerHTML = TILE('unagi');
-document.getElementById('winGoose').innerHTML = TILE('toro');
+document.getElementById('winGoose').innerHTML = TILE('ikura');
 document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('contextmenu', e=>e.preventDefault());
 </script>
