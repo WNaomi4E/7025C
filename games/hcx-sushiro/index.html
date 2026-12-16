@@ -477,13 +477,13 @@ function levelCfg(L){
   /* 共 5 關，難度一關一關往上加（第 2 關有點挑戰但不會太難）
      kinds：種類數　piles：每邊牌堆張數　cap/pNew：出題時托盤壓力 */
   const T = {
-    1: { kinds:3,  piles:0,  cap:4, pNew:0.25 },
-    2: { kinds:8,  piles:6,  cap:4, pNew:0.35 },
-    3: { kinds:9,  piles:8,  cap:4, pNew:0.40 },
-    4: { kinds:10, piles:10, cap:4, pNew:0.48 },
-    5: { kinds:11, piles:12, cap:5, pNew:0.50 },
+    1: { kinds:3,  main:21, piles:0,  layers:3,  cap:4, pNew:0.25 },
+    2: { kinds:7,  main:57, piles:6,  layers:14, cap:4, pNew:0.30 },
+    3: { kinds:8,  main:57, piles:8,  layers:14, cap:4, pNew:0.36 },
+    4: { kinds:9,  main:57, piles:10, layers:15, cap:4, pNew:0.40 },
+    5: { kinds:10, main:57, piles:12, layers:16, cap:4, pNew:0.45 },
   };
-  return Object.assign({ layers: L === 1 ? 2 : 16 }, T[Math.min(Math.max(L,1),5)]);
+  return Object.assign({}, T[Math.min(Math.max(L,1),5)]);
 }
 
 /* ---------- 每層的對稱圖案 ----------
@@ -513,57 +513,57 @@ function pickSidePiles(level, w, h){
 }
 function makeLayout(cfg, level, sidePiles){
   const G = gridSize(level);
-  /* 1) 由上往下一層層放：每張牌至少要露出一角才放得下
-        → 畫面上看到的就是全部，不會點掉一張後突然冒出一堆 */
+  /* 1) 羊了個羊式自然堆疊：由上往下一層層放
+        - 位置以 1/4 張為單位，每層一個隨機形狀（圓、環、菱形、X、橢圓、雙團…），牌散落在形狀內
+        - 大多左右對稱，看起來不亂
+        - 每張牌至少露出 1/4（4 個小格），看到的就是全部，不會點掉一張後冒出一堆 */
+  const Q = 4, q = v => Math.round(v*Q)/Q;
+  const mid = (G-1)/2;
+  const SHAPES = [
+    ()=>{ const r=1.6+Math.random()*1.3; return (x,y)=> Math.hypot(x-mid,y-mid) <= r; },
+    ()=>{ const r1=1+Math.random()*.6, r2=r1+1.2; return (x,y)=>{ const d=Math.hypot(x-mid,y-mid); return d>=r1 && d<=r2; }; },
+    ()=>{ const r=1.8+Math.random()*1.2; return (x,y)=> Math.abs(x-mid)+Math.abs(y-mid) <= r; },
+    ()=>(x,y)=> Math.abs(Math.abs(x-mid)-Math.abs(y-mid)) <= 0.8,
+    ()=>{ const a=1.5+Math.random()*1.2, b=2.6-a*0.4; return (x,y)=> ((x-mid)/(a+0.6))**2+((y-mid)/b)**2 <= 1; },
+    ()=>{ const a=1.2+Math.random()*.6; return (x,y)=> Math.min(Math.hypot(x-mid+a,y-mid), Math.hypot(x-mid-a,y-mid)) <= 1.3; },
+    ()=>{ const w=.6+Math.random()*.6; return (x,y)=> Math.abs(y-mid) <= w || Math.abs(x-mid) <= w; },
+    ()=>(x,y)=> true,
+  ];
   const seen = new Set();
+  const subcells = s => { const out=[]; for (let a=0;a<Q;a++) for (let b=0;b<Q;b++) out.push((Math.round(s.x*Q)+a)+','+(Math.round(s.y*Q)+b)); return out; };
+  const visibleEnough = s => subcells(s).filter(k=>!seen.has(k)).length >= 4;
   const gen = [];
   let count = 0;
-  for (let n=0; n<cfg.layers; n++){
-    const [ox,oy] = OFFSETS[n % OFFSETS.length];
-    const C = ox ? G-1 : G, R = oy ? G-1 : G;
-    let test;
-    if (level === 1) test = n===0 ? (i,j)=> i>=2&&i<C-2&&j>=2&&j<R-2 : (i,j)=> i>=1&&i<C-1&&j>=1&&j<R-1;
-    else {
-      // 每層最多鋪滿 55%，避免一層就把下面全部蓋死（底層可以滿）
-      const maxFill = n >= cfg.layers-1 ? 1 : 0.55;
-      for (let tries=0; tries<15; tries++){
-        test = PATTERNS[rand(PATTERNS.length)](C,R);
-        let k=0; for (let j=0;j<R;j++) for (let i=0;i<C;i++) if (test(i,j)) k++;
-        if (k >= 3 && k <= C*R*maxFill) break;
-      }
+  const goal = cfg.main;
+  for (let n=0; n<cfg.layers*3 && gen.length<cfg.layers && count<goal; n++){
+    const inShape = level === 1 ? (n===0 ? (x,y)=>Math.abs(x-mid)<=1.1&&Math.abs(y-mid)<=1.1 : (x,y)=>Math.abs(x-mid)<=2.1&&Math.abs(y-mid)<=2.1)
+                                : SHAPES[rand(SHAPES.length)]();
+    const want = Math.min(goal - count, level === 1 ? (n===0?9:16) : 5 + rand(8));
+    const layer = [];
+    const fits = c => c.x>=0 && c.y>=0 && c.x<=G-1 && c.y<=G-1 && inShape(c.x,c.y)
+                      && !layer.some(o=>overlaps(o,c)) && visibleEnough(c);
+    for (let t=0; t<300 && layer.length<want; t++){
+      // 第 1 關用整齊格子，之後用 1/4 格隨機位置
+      const c = level === 1 ? { x:q(Math.round(Math.random()*(G-1)) + (n%2?0.5:0)), y:q(Math.round(Math.random()*(G-1)) + (n%2?0.5:0)) }
+                            : { x:q(Math.random()*(G-1)), y:q(Math.random()*(G-1)) };
+      if (!fits(c)) continue;
+      layer.push(c);
+      const m = { x:q(G-1-c.x), y:c.y };                // 左右對稱的另一張
+      if (Math.random() < 0.8 && layer.length < want && Math.abs(m.x-c.x) >= 1 && fits(m)) layer.push(m);
     }
-    const keep = [];
-    for (let j=0;j<R;j++) for (let i=0;i<C;i++){
-      if (!test(i,j)) continue;
-      const s = { x:(ox+2*i)/2, y:(oy+2*j)/2, i, C };
-      const cells = [[0,0],[1,0],[0,1],[1,1]].map(([dx,dy])=> (s.x*2+dx)+','+(s.y*2+dy));
-      if (cells.some(k=>!seen.has(k))) keep.push({s, cells});
-    }
-    if (!keep.length) continue;
-    keep.forEach(({cells})=>cells.forEach(k=>seen.add(k)));
-    gen.push(keep.map(k=>k.s)); count += keep.length;
+    if (!layer.length) continue;
+    layer.forEach(c=>subcells(c).forEach(k=>seen.add(k)));
+    gen.push(layer); count += layer.length;
   }
   const slots = [];
-  gen.forEach((ly, idx)=> ly.forEach(s=>{ s.layer = gen.length-1-idx; slots.push(s); }));
+  gen.forEach((ly, idx)=> ly.forEach(c=>{ c.layer = gen.length-1-idx; slots.push(c); }));
 
-  /* 3) 張數補齊：第 1 關沒有牌堆，從最上層對稱拿掉 1~2 張；之後的關卡用牌堆補到總張數 */
+  /* 3) 張數補齊：第 1 關沒有牌堆，從最上層拿掉多出來的；之後的關卡用牌堆補成 3 的倍數 */
   if (!cfg.piles){
-    let extra = slots.length % 3;
-    const top = Math.max(...slots.map(s=>s.layer));
-    for (let L=top; extra>0 && L>=0; L--){
-      const ly = slots.filter(s=>s.layer===L);
-      const drop = [];
-      if (extra % 2 === 1 && ly.length && ly[0].C % 2 === 1){
-        const mid = ly.filter(s=>s.i === (s.C-1)/2);
-        if (mid.length) drop.push(mid[mid.length-1]);
-      }
-      if (extra - drop.length === 2){
-        const a = ly.find(s=>s.i < (s.C-1)/2 && ly.some(t=>t.i===s.C-1-s.i && t.y===s.y));
-        if (a) drop.push(a, ly.find(t=>t.i===a.C-1-a.i && t.y===a.y));
-      }
-      if (drop.length === extra){ drop.forEach(d=>slots.splice(slots.indexOf(d),1)); extra = 0; }
+    while (slots.length % 3){
+      const top = Math.max(...slots.map(c=>c.layer));
+      slots.splice(slots.findIndex(c=>c.layer===top), 1);
     }
-    while (slots.length % 3) slots.pop();
     return slots;
   }
   let P = cfg.piles*2;
