@@ -1,24 +1,22 @@
-/* Food illustrations for 郎了個郎. Tile type IDs still belong to the game. */
+/* 郎了個郎 牌面插畫 — 只用香港壽司郎有售的品項。
+   設計原則：每款「形狀 + 主色」都不同，一眼就能分清：
+   握壽司只留一款紅（吞拿魚腩）、一款橙（三文魚），其餘用不同外形（軍艦、杯、碗、甜品）。 */
 (() => {
-  const colors={
-    otoro:['#d76880','#fbd7d9'], tuna:['#a93450','#e58292'],
-    salmon:['#f4794e','#ffe2b0'], tai:['#f3e8df','#d2939c'],
-    shrimp:['#ffadab','#fff7e5'], unagi:['#90522b','#db9557'],
-    tako:['#df93b8','#f9e2ef'], tamago:['#f4c844','#fff0a4'],
-    hamachi:['#f6cbb0','#e48f73'], hotate:['#fbefdc','#e5c49a'],
-    ika:['#fbfaf4','#c9d3d6']
+  const names={
+    salmon:'三文魚', toro:'吞拿魚腩', unagi:'鰻魚', tamago:'玉子', ebi:'鮮蝦', hotate:'帆立貝',
+    nasu:'味噌茄子', negitoro:'吞拿魚蓉', ikura:'三文魚籽', chawan:'茶碗蒸', ebifry:'炸蝦',
+    fries:'雞軟骨薯條', crepe:'千層蛋糕', pudding:'布丁', warabi:'蕨餅', tea:'綠茶'
   };
-  const names={otoro:'大拖羅',tuna:'吞拿魚',salmon:'三文魚',tai:'鯛魚',shrimp:'鮮蝦',avocado:'牛油果',unagi:'鰻魚',tako:'八爪魚',tempura:'天婦羅',soy:'豉油',tamago:'玉子',miso:'味噌湯',ikura:'魚籽',sake:'清酒',
-    hamachi:'油甘魚',hotate:'帆立貝',ika:'魷魚',uni:'海膽',kappa:'青瓜卷',inari:'稻荷',edamame:'枝豆',chawan:'茶碗蒸',tea:'綠茶',pudding:'布丁'};
   const cache=new Map();
   const ink='#60362b';
 
   function drawFood(id){
     if(cache.has(id))return cache.get(id);
+    if(!names[id])return null;
     const canvas=document.createElement('canvas');
     canvas.width=128;canvas.height=108;
     const c=canvas.getContext('2d');
-    c.scale(2,2);c.lineWidth=1.8;c.lineCap='round';
+    c.scale(2,2);c.lineWidth=1.8;c.lineCap='round';c.lineJoin='round';
     function box(x,y,w,h,r,fill,edge=ink){
       c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill();
       if(edge){c.strokeStyle=edge;c.stroke()}
@@ -27,100 +25,120 @@
       c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fillStyle=fill;c.fill();
       if(edge){c.strokeStyle=edge;c.stroke()}
     }
-    function stroke(points,color,width=2){
+    function line(points,color,width=2){
       c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(p=>c.lineTo(...p));
       c.strokeStyle=color;c.lineWidth=width;c.stroke();c.lineWidth=1.8;
     }
-    oval(32,47,24,4,'#6d3f262d',null);
-    if(colors[id]){
-      const [top,accent]=colors[id];
-      box(10,24,44,18,8,'#fff8e7');
-      for(const [x,y] of [[18,35],[24,38],[31,34],[39,38],[46,35]])oval(x,y,1.8,1,'#e6cdb1',null);
-      if(id==='hotate'){
-        oval(32,22,22,10,top);
-        stroke([[22,18],[28,23],[36,23],[42,18]],accent,1.6);
-        oval(26,19,4,2,'#ffffffaa',null);
-      }else{
-        box(7,13,50,20,id==='tamago'?4:9,top);
-      }
-      if(id==='tamago'){
-        stroke([[12,19],[51,19]],accent,2);box(27,12,10,31,3,'#45564b');
-      }else if(id==='tako'){
-        for(let x=15;x<=49;x+=8)oval(x,24,2,2,accent,null);
-      }else if(id==='ika'){
-        for(let x=14;x<=48;x+=6)stroke([[x,16],[x+5,29]],accent,1.2);
-        stroke([[12,22],[52,22]],accent,1.2);
-      }else if(id!=='hotate'){
-        for(let x=15;x<=45;x+=8)stroke([[x,17],[x+4,23],[x+6,28]],accent,id==='unagi'?1.5:2.5);
-        if(id==='shrimp')stroke([[52,21],[58,13],[61,16]],'#d8696b',4);
-      }
-    }else if(id==='ikura'||id==='avocado'||id==='uni'){
-      box(13,19,38,22,8,'#405a48');
-      oval(32,20,19,8,'#fff4d7');
-      if(id==='ikura'){
-        for(let i=0;i<11;i++)oval(19+i%6*5,17+Math.floor(i/6)*5,3,3,i%2?'#f39a3b':'#ed7635','#aa4c2d');
-      }else if(id==='uni'){
-        for(let i=0;i<7;i++)oval(19+i*4.3,17+(i%2)*3,4.2,3,i%2?'#f6b13d':'#eea12c','#b8701f');
-        oval(42,13,3,2,'#8fc06a','#5d8739');
-      }else{
-        oval(32,20,11,5,'#98be65','#5d8739');oval(33,19,4,2,'#e3e9a4',null);
-      }
-    }else if(id==='kappa'){
-      for(const x of [20,44]){
-        oval(x,30,12,12,'#33463b');
-        oval(x,30,9,9,'#fff8e7',null);
-        oval(x,30,4,4,'#7fbf5a','#4f8a36');
-        oval(x-1,29,1.4,1.4,'#d8efb4',null);
-      }
-    }else if(id==='inari'){
-      c.beginPath();c.moveTo(10,40);c.quadraticCurveTo(8,16,26,14);c.lineTo(46,14);
-      c.quadraticCurveTo(58,16,55,40);c.closePath();c.fillStyle='#c97a34';c.fill();c.strokeStyle=ink;c.stroke();
-      oval(32,17,20,6,'#fff8e7');
-      for(const [x,y] of [[24,16],[31,18],[38,16],[43,18]])oval(x,y,1.8,1,'#e6cdb1',null);
-      stroke([[16,30],[48,30]],'#a75f25',1.4);stroke([[18,36],[46,36]],'#a75f25',1.4);
-    }else if(id==='edamame'){
-      box(8,30,48,13,6,'#f6efe0');
-      for(const [x,y,r] of [[22,26,-.35],[37,28,.25],[29,20,.1]]){
-        c.save();c.translate(x,y);c.rotate(r);
-        box(-11,-4,22,8,4,'#7fb24a');
-        for(const dx of [-6,0,6])oval(dx,0,2.6,2.6,'#a6d16a',null);
+    function shape(points,fill,edge=ink){
+      c.beginPath();c.moveTo(...points[0]);points.slice(1).forEach(p=>c.lineTo(...p));c.closePath();
+      c.fillStyle=fill;c.fill();if(edge){c.strokeStyle=edge;c.stroke()}
+    }
+    function rice(){
+      box(10,26,44,17,8,'#fff8e7');
+      for(const [x,y] of [[18,36],[24,39],[31,35],[39,39],[46,36]])oval(x,y,1.8,1,'#e6cdb1',null);
+    }
+    function nori(){ box(13,20,38,23,8,'#33463b'); oval(32,21,19,7,'#fff4d7'); }   // 軍艦
+    function bowlShadow(){ oval(32,47,24,4,'#6d3f262d',null); }
+    bowlShadow();
+
+    switch(id){
+      case 'salmon':   // 鮮橙色 + 白色脂肪紋
+        rice(); box(6,13,52,20,9,'#f7743a');
+        for(let x=14;x<=46;x+=8)line([[x,15],[x+5,23],[x+7,30]],'#ffe2c4',2.6);
+        break;
+      case 'toro':     // 深紅色，無條紋
+        rice(); box(6,13,52,20,9,'#c4213a');
+        oval(20,19,7,2.2,'#ea6f7f',null);
+        break;
+      case 'unagi':    // 深啡色 + 醬汁光澤 + 海苔帶
+        rice(); box(6,14,52,19,8,'#6b3518');
+        for(let x=12;x<=50;x+=6)line([[x,17],[x,30]],'#9a5428',1.4);
+        line([[12,20],[50,20]],'#c98a4f',1.6);
+        box(27,12,10,32,3,'#2c3a30');
+        break;
+      case 'tamago':   // 黃色厚塊 + 海苔帶
+        rice(); box(7,11,50,22,4,'#ffd23f');
+        line([[10,18],[54,18]],'#f0a91f',2);line([[10,25],[54,25]],'#f0a91f',2);
+        box(27,9,10,35,3,'#2c3a30');
+        break;
+      case 'ebi':      // 整隻蝦形：白紅條紋 + 紅色尾巴
+        rice();
+        shape([[8,26],[12,15],[44,13],[50,18],[44,30],[14,30]],'#fff1ea');
+        for(const x of [17,25,33,41])line([[x,14],[x-2,29]],'#f0553c',3.2);
+        shape([[48,16],[60,8],[58,22],[60,32],[46,27]],'#e8452f');
+        break;
+      case 'hotate':   // 白色圓形帆立貝
+        rice(); oval(32,22,17,11,'#fdf6ea');
+        oval(32,22,10,6,'#f3e6cf',null);
+        oval(26,18,4,2,'#ffffff',null);
+        break;
+      case 'nasu':     // 紫色茄子 + 味噌
+        rice(); box(6,13,52,20,9,'#5b2a6e');
+        box(10,16,44,6,3,'#7d4a92',null);
+        oval(32,15,14,5,'#b0712f');
+        oval(28,13,2,1,'#e0aa62',null);
+        break;
+      case 'negitoro': // 軍艦：粉紅吞拿魚蓉 + 綠蔥
+        nori(); oval(32,18,17,8,'#f28fa0');
+        for(const [x,y] of [[23,16],[30,13],[37,17],[42,14],[27,20],[35,21]])oval(x,y,2.2,1.6,'#4fae46','#2f7a2b');
+        break;
+      case 'ikura':    // 軍艦：亮橙紅魚子
+        nori();
+        for(let i=0;i<12;i++)oval(18+i%6*5.6,16+Math.floor(i/6)*5.5,3.2,3.2,i%2?'#ff7a1f':'#f2481e','#a8321a');
+        for(let i=0;i<12;i++)oval(17+i%6*5.6,15+Math.floor(i/6)*5.5,0.9,0.9,'#fff',null);
+        break;
+      case 'chawan':   // 白碗藍邊 + 掀開的蓋，黃蒸蛋
+        box(14,24,36,20,9,'#fbfaf6');
+        line([[16,34],[48,34]],'#3f6fa8',2.6);
+        oval(32,24,18,6,'#fff0a8');
+        oval(27,23,3.4,2,'#ff8a7a',null);oval(37,24,3,1.6,'#5aa34a',null);
+        c.save();c.translate(49,13);c.rotate(.5);
+        box(-11,-4,22,8,4,'#fbfaf6');line([[-9,1],[9,1]],'#3f6fa8',2);oval(0,-5,3,2,'#3f6fa8',null);
         c.restore();
-      }
-    }else if(id==='chawan'){
-      box(14,24,36,20,8,'#f3efe6');
-      stroke([[16,33],[48,33]],'#5f87a8',2);
-      oval(32,24,18,6,'#f2cf5b');
-      oval(27,23,3,2,'#e57b6a',null);oval(37,24,3,1.6,'#7fae5a',null);
-      box(24,10,16,8,4,'#f3efe6');oval(32,10,4,2,'#5f87a8',null);
-    }else if(id==='tea'){
-      box(17,14,30,30,9,'#f1eadb');
-      oval(32,15,15,5,'#8fb35d');
-      c.beginPath();c.arc(48,29,6,-Math.PI/2,Math.PI/2);c.strokeStyle=ink;c.stroke();
-      stroke([[22,26],[42,26]],'#5f87a8',2);
-      oval(32,34,4,4,'#5f87a8',null);
-      stroke([[27,8],[29,4]],'#c9b79a',1.4);stroke([[35,8],[37,4]],'#c9b79a',1.4);
-    }else if(id==='pudding'){
-      oval(32,42,22,4,'#f3efe6');
-      c.beginPath();c.moveTo(16,41);c.lineTo(21,15);c.lineTo(43,15);c.lineTo(48,41);c.closePath();
-      c.fillStyle='#f7d77a';c.fill();c.strokeStyle=ink;c.stroke();
-      c.beginPath();c.moveTo(21,15);c.lineTo(43,15);c.lineTo(42,21);c.quadraticCurveTo(36,25,32,21);c.quadraticCurveTo(27,25,22,21);c.closePath();
-      c.fillStyle='#8e4a22';c.fill();
-      oval(32,12,3,3,'#e2414b',null);
-    }else if(id==='miso'){
-      box(9,26,46,19,10,'#a85b4b');
-      oval(32,26,23,8,'#d69c58');
-      box(22,23,7,5,1,'#fff0c1',null);box(36,26,6,4,1,'#6d934b',null);
-    }else if(id==='tempura'){
-      stroke([[17,40],[25,33],[34,24],[45,17]],'#8d4b2b',14);
-      stroke([[17,40],[25,33],[34,24],[45,17]],'#e6a04a',10);
-      stroke([[45,17],[50,11],[54,12]],'#db7053',4);
-      for(let i=0;i<6;i++)oval(17+i*5,38-i*4,1.5,1.2,'#ffe1a1',null);
-    }else if(id==='soy'||id==='sake'){
-      const isSoy=id==='soy';
-      box(21,12,22,33,5,isSoy?'#63392d':'#8bad89');
-      box(25,6,14,9,3,isSoy?'#b84134':'#527666');
-      box(23,25,18,10,2,isSoy?'#f5d5a8':'#f6eed9',null);
-    }else return null;
+        break;
+      case 'ebifry':   // 金黃炸蝦
+        line([[14,40],[24,32],[34,23],[44,16]],'#8d4b2b',15);
+        line([[14,40],[24,32],[34,23],[44,16]],'#f2b33d',11);
+        for(let i=0;i<7;i++)oval(15+i*4.5,38-i*3.6,1.6,1.2,'#ffe7a8',null);
+        shape([[44,16],[52,7],[56,13],[50,19]],'#e8452f');
+        break;
+      case 'fries':    // 紅杯 + 黃薯條 + 雞軟骨
+        for(const [x,r] of [[22,-.2],[27,-.08],[32,0],[37,.1],[42,.2],[30,-.15],[35,.05]]){
+          c.save();c.translate(x,26);c.rotate(r);box(-2,-18,4,20,1.5,'#ffd54a','#b8891c');c.restore();
+        }
+        shape([[16,24],[48,24],[44,46],[20,46]],'#d8312b');
+        oval(32,35,5,4,'#fff',null);
+        oval(13,42,5,4,'#c9853d');oval(51,42,5,4,'#c9853d');
+        break;
+      case 'crepe':    // 三角形千層蛋糕（側面看到層次）
+        shape([[8,42],[56,42],[56,22],[18,14]],'#fff6df');
+        for(const y of [21,26,31,36])line([[8+(42-y)*10/28+1.5, y],[55,y]],'#e9b54a',2.6);
+        shape([[18,14],[56,22],[56,24],[16,16]],'#f3c057',null);
+        line([[8,42],[18,14]],ink,1.8);
+        break;
+      case 'pudding':  // 布丁 + 焦糖 + 櫻桃
+        oval(32,42,22,4,'#f3efe6');
+        shape([[16,41],[21,15],[43,15],[48,41]],'#f7d77a');
+        c.beginPath();c.moveTo(21,15);c.lineTo(43,15);c.lineTo(42,21);c.quadraticCurveTo(36,25,32,21);c.quadraticCurveTo(27,25,22,21);c.closePath();
+        c.fillStyle='#8e4a22';c.fill();
+        oval(32,12,3,3,'#e2414b',null);
+        break;
+      case 'warabi':   // 藍碟 + 透明蕨餅 + 黃豆粉
+        oval(32,38,24,7,'#7fb3e0');oval(32,37,20,5,'#d8ecfb',null);
+        for(const [x,y] of [[22,30],[34,28],[44,31],[29,22],[40,21]]){
+          box(x-5,y-5,10,9,3,'#e7d3a4');
+          box(x-4,y-5,8,3,2,'#c49a52',null);
+        }
+        line([[16,14],[24,24]],'#3b2415',2.4);
+        break;
+      case 'tea':      // 高身茶杯 + 鮮綠茶
+        box(19,12,26,32,6,'#f1eadb');
+        oval(32,13,13,4.5,'#5fb83a');
+        box(23,22,18,12,2,'#ffffff',null);
+        c.font='bold 9px sans-serif';c.fillStyle='#b8322a';c.textAlign='center';c.fillText('魚',32,31);
+        line([[28,7],[30,3]],'#c9b79a',1.4);line([[36,7],[38,3]],'#c9b79a',1.4);
+        break;
+    }
     const image=canvas.toDataURL('image/png');
     cache.set(id,image);
     return image;
@@ -131,6 +149,8 @@
   window.langMatchTile=id=>{
     const art=drawFood(id);
     if(!art)return null;
-    return '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="'+art+'" x="3" y="1" width="58" height="50" preserveAspectRatio="xMidYMid meet"/><text x="32" y="59" text-anchor="middle" font-size="10" font-weight="700" fill="#552a1b">'+names[id]+'</text></svg>';
+    const n=names[id];
+    const fs=n.length>=5?8:10;
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="'+art+'" x="3" y="1" width="58" height="50" preserveAspectRatio="xMidYMid meet"/><text x="32" y="59" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#552a1b">'+n+'</text></svg>';
   };
 })();

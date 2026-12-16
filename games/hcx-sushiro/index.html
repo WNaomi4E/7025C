@@ -420,7 +420,7 @@
     </div>
   </div>
 </div>
-<script src="../shared/lang-match-art.js?v=food-3"></script>
+<script src="../shared/lang-match-art.js?v=food-4"></script>
 <script>
 /* =========================================================
    郎了個郎 — 羊了個羊式規整疊放
@@ -430,7 +430,7 @@
    ========================================================= */
 const TILE = id => window.langMatchTile(id);
 const ALL_TYPES = window.langMatchIds.slice();
-const EASY_TYPES = ['salmon','tamago','shrimp'];
+const EASY_TYPES = ['salmon','tamago','ebi'];
 
 /* ---------- 音效 ---------- */
 const Sound = (()=>{
@@ -967,8 +967,8 @@ window.addEventListener('resize', relayout);
 if (window.ResizeObserver) new ResizeObserver(relayout).observe(stageEl);
 
 document.getElementById('startGoose').innerHTML = TILE('salmon');
-document.getElementById('loseGoose').innerHTML = TILE('tako');
-document.getElementById('winGoose').innerHTML = TILE('otoro');
+document.getElementById('loseGoose').innerHTML = TILE('unagi');
+document.getElementById('winGoose').innerHTML = TILE('toro');
 document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('contextmenu', e=>e.preventDefault());
 </script>
