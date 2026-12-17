@@ -243,6 +243,7 @@ const STORES = [
   "region": 0,
   "name": "灣仔英皇集團中心店",
   "address": "灣仔軒尼斯道288號英皇集團中心2樓1號舖",
+  "addressEn": "Shop 1, 2/F, Emperor Group Centre, 288 Hennessy Road, Wan Chai",
   "en": "Wan Chai Emperor Group Centre",
   "lat": 22.278103,
   "lng": 114.17702
@@ -251,6 +252,7 @@ const STORES = [
   "region": 0,
   "name": "北角匯2期店",
   "address": "香港北角渣華道123號北角匯2期1樓110-112號舖",
+  "addressEn": "Shops 110–112, 1/F, Harbour North Phase 2, 123 Java Road, North Point",
   "en": "North Point Harbour North 2",
   "lat": 22.293219,
   "lng": 114.200834
@@ -259,6 +261,7 @@ const STORES = [
   "region": 0,
   "name": "香港仔利港商場店",
   "address": "香港香港仔成都道38號利港商場3樓301號舖",
+  "addressEn": "Shop 301, 3/F, Port Centre, 38 Chengtu Road, Aberdeen",
   "en": "Aberdeen Port Centre",
   "lat": 22.249501,
   "lng": 114.155164
@@ -267,6 +270,7 @@ const STORES = [
   "region": 0,
   "name": "上環店",
   "address": "上環德輔道中199號無限極廣場2樓201號舖",
+  "addressEn": "Shop 201, 2/F, Infinitus Plaza, 199 Des Voeux Road Central, Sheung Wan",
   "en": "Sheung Wan Infinitus Plaza",
   "lat": 22.287059,
   "lng": 114.153915
@@ -275,6 +279,7 @@ const STORES = [
   "region": 0,
   "name": "銅鑼灣廣場2期店",
   "address": "銅鑼灣駱克道463-483號銅鑼灣廣場2期3樓3A號舖",
+  "addressEn": "Shop 3A, 3/F, Causeway Bay Plaza 2, 463–483 Lockhart Road, Causeway Bay",
   "en": "Causeway Bay Plaza 2",
   "lat": 22.280966,
   "lng": 114.182124
@@ -283,6 +288,7 @@ const STORES = [
   "region": 0,
   "name": "鰂魚涌店",
   "address": "鰂魚涌英皇道1060號栢蕙苑購物商場UG樓B號舖",
+  "addressEn": "Shop B, UG/F, Parkvale Shopping Mall, 1060 King’s Road, Quarry Bay",
   "en": "Quarry Bay Parkvale",
   "lat": 22.284502,
   "lng": 114.213428
@@ -291,6 +297,7 @@ const STORES = [
   "region": 1,
   "name": "深水埗西九龍中心店",
   "address": "深水埗欽州街37K號西九龍中心2樓201號舖",
+  "addressEn": "Shop 201, 2/F, Dragon Centre, 37K Yen Chow Street, Sham Shui Po",
   "en": "Sham Shui Po Dragon Centre",
   "lat": 22.33168,
   "lng": 114.160051
@@ -299,6 +306,7 @@ const STORES = [
   "region": 1,
   "name": "九龍灣淘大店",
   "address": "九龍九龍灣牛頭角道77號淘大商場1期2樓S150號舖",
+  "addressEn": "Shop S150, 2/F, Amoy Plaza Phase 1, 77 Ngau Tau Kok Road, Kowloon Bay",
   "en": "Kowloon Bay Amoy Plaza",
   "lat": 22.32457,
   "lng": 114.216601
@@ -307,6 +315,7 @@ const STORES = [
   "region": 1,
   "name": "黃埔時尚坊店",
   "address": "九龍紅磡黃埔天地時尚坊(第二期)地下G42-G43號舖",
+  "addressEn": "Shops G42–G43, G/F, Fashion World (Site 2), Whampoa Garden, Hung Hom",
   "en": "Whampoa Fashion World",
   "lat": 22.305014,
   "lng": 114.189393
@@ -315,6 +324,7 @@ const STORES = [
   "region": 1,
   "name": "九龍灣德福廣場2期店",
   "address": "九龍九龍灣偉業街33號德福廣場二期6樓615號舖",
+  "addressEn": "Shop 615, 6/F, Telford Plaza II, 33 Wai Yip Street, Kowloon Bay",
   "en": "Kowloon Bay Telford Plaza II",
   "lat": 22.321907,
   "lng": 114.21332
@@ -323,6 +333,7 @@ const STORES = [
   "region": 1,
   "name": "啟德零售館2店",
   "address": "九龍啟德承啟道38-39號啟德體育園啟德零售館2, 3樓M2-302號舖",
+  "addressEn": "Shop M2-302, 3/F, Kai Tak Mall 2, Kai Tak Sports Park, 38–39 Shing Kai Road, Kai Tak",
   "en": "Kai Tak Mall 2",
   "lat": 22.326226,
   "lng": 114.195976
@@ -331,6 +342,7 @@ const STORES = [
   "region": 1,
   "name": "油塘店",
   "address": "九龍油塘高超道38號大本型3樓311號舖",
+  "addressEn": "Shop 311, 3/F, Domain, 38 Ko Chiu Road, Yau Tong",
   "en": "Yau Tong Domain",
   "lat": 22.296704,
   "lng": 114.238798
@@ -339,6 +351,7 @@ const STORES = [
   "region": 1,
   "name": "觀塘店",
   "address": "九龍觀塘開源道64號源成中心1樓",
+  "addressEn": "1/F, Yen Sheng Centre, 64 Hoi Yuen Road, Kwun Tong",
   "en": "Kwun Tong Yen Sheng Centre",
   "lat": 22.311239,
   "lng": 114.225604
@@ -347,6 +360,7 @@ const STORES = [
   "region": 1,
   "name": "奧海城 2 期店",
   "address": "九龍旺角西海庭道18號奧海城2期1樓146C-146D號舖",
+  "addressEn": "Shops 146C–146D, 1/F, Olympian City 2, 18 Hoi Ting Road, Tai Kok Tsui",
   "en": "Olympian City 2",
   "lat": 22.317665,
   "lng": 114.162684
@@ -355,6 +369,7 @@ const STORES = [
   "region": 1,
   "name": "南昌V-Walk店",
   "address": "九龍深水埗深旺道28號V Walk 2樓138AB號舖",
+  "addressEn": "Shop 138AB, 2/F, V Walk, 28 Sham Mong Road, Sham Shui Po",
   "en": "Nam Cheong V Walk",
   "lat": 22.327372,
   "lng": 114.153985
@@ -363,6 +378,7 @@ const STORES = [
   "region": 1,
   "name": "旺角東Moko店",
   "address": "九龍旺角太子道西193號MOKO新世紀廣場3樓350-351號舖",
+  "addressEn": "Shops 350–351, 3/F, MOKO, 193 Prince Edward Road West, Mong Kok",
   "en": "Mong Kok East MOKO",
   "lat": 22.323843,
   "lng": 114.172709
@@ -371,6 +387,7 @@ const STORES = [
   "region": 1,
   "name": "黃埔享膳坊店",
   "address": "九龍紅磡黃埔天地享膳坊(第4期)地下G10號舖",
+  "addressEn": "Shop G10, G/F, Gourmet Place (Site 4), Whampoa Garden, Hung Hom",
   "en": "Whampoa Gourmet Place",
   "lat": 22.304282,
   "lng": 114.188665
@@ -379,6 +396,7 @@ const STORES = [
   "region": 1,
   "name": "黃大仙店",
   "address": "九龍黃大仙龍翔道110號豪苑3G/F翔盈里5號舖",
+  "addressEn": "Shop 5, 3G/F, 110 Lung Cheung Road, Wong Tai Sin",
   "en": "Wong Tai Sin",
   "lat": 22.342572,
   "lng": 114.19722
@@ -387,6 +405,7 @@ const STORES = [
   "region": 1,
   "name": "樂富店",
   "address": "九龍聯合道198號樂富廣場UG1樓L109號舖",
+  "addressEn": "Shop L109, UG1/F, Lok Fu Place, 198 Junction Road, Lok Fu",
   "en": "Lok Fu Place",
   "lat": 22.337885,
   "lng": 114.187629
@@ -395,6 +414,7 @@ const STORES = [
   "region": 1,
   "name": "藍田店",
   "address": "九龍藍田啟田道50號啟田商場2樓208號舖",
+  "addressEn": "Shop 208, 2/F, Kai Tin Shopping Centre, 50 Kai Tin Road, Lam Tin",
   "en": "Lam Tin Kai Tin Shopping Centre",
   "lat": 22.30915,
   "lng": 114.235115
@@ -403,6 +423,7 @@ const STORES = [
   "region": 1,
   "name": "旺角店",
   "address": "九龍旺角彌敦道628號瓊華中心地庫",
+  "addressEn": "Basement, King Wah Centre, 628 Nathan Road, Mong Kok",
   "en": "Mong Kok King Wah Centre",
   "lat": 22.31828,
   "lng": 114.170099
@@ -411,6 +432,7 @@ const STORES = [
   "region": 1,
   "name": "佐敦薈店",
   "address": "九龍佐敦彌敦道233-239號佐敦薈1樓",
+  "addressEn": "1/F, JD Mall, 233–239 Nathan Road, Jordan",
   "en": "Jordan JD Mall",
   "lat": 22.305366,
   "lng": 114.171517
@@ -419,6 +441,7 @@ const STORES = [
   "region": 1,
   "name": "新蒲崗Mikiki店",
   "address": "九龍新蒲崗太子道東638號Mikiki 1樓110號舖",
+  "addressEn": "Shop 110, 1/F, Mikiki, 638 Prince Edward Road East, San Po Kong",
   "en": "San Po Kong Mikiki",
   "lat": 22.334029,
   "lng": 114.197034
@@ -427,6 +450,7 @@ const STORES = [
   "region": 1,
   "name": "尖沙咀加連威老道店",
   "address": "九龍尖沙咀加連威老道2-6號愛賓商業大廈地下G2, G3 & 103號舖",
+  "addressEn": "Shops G2, G3 & 103, Albion Plaza, 2–6 Granville Road, Tsim Sha Tsui",
   "en": "Tsim Sha Tsui Granville Road",
   "lat": 22.299903,
   "lng": 114.172808
@@ -435,6 +459,7 @@ const STORES = [
   "region": 1,
   "name": "荔枝角店",
   "address": "九龍長沙灣道680號麗新商業中心地下G38號舖",
+  "addressEn": "Shop G38, G/F, Lai Sun Commercial Centre, 680 Cheung Sha Wan Road, Lai Chi Kok",
   "en": "Lai Chi Kok",
   "lat": 22.339563,
   "lng": 114.152187
@@ -443,6 +468,7 @@ const STORES = [
   "region": 2,
   "name": "康城店",
   "address": "新界將軍澳康城路1號The LOHAS康城4樓406C號舖",
+  "addressEn": "Shop 406C, 4/F, The LOHAS, 1 Lohas Park Road, Tseung Kwan O",
   "en": "The LOHAS",
   "lat": 22.295227,
   "lng": 114.27021
@@ -451,6 +477,7 @@ const STORES = [
   "region": 2,
   "name": "沙田中心店",
   "address": "新界沙田橫壆街2-16號沙田中心3樓32A及69A號舖",
+  "addressEn": "Shops 32A & 69A, 3/F, Shatin Centre, 2–16 Wang Pok Street, Sha Tin",
   "en": "Sha Tin Centre",
   "lat": 22.383146,
   "lng": 114.190127
@@ -459,6 +486,7 @@ const STORES = [
   "region": 2,
   "name": "粉嶺中心店",
   "address": "新界粉嶺新運路33號粉嶺中心購物商場地下130及130A號舖",
+  "addressEn": "Shops 130 & 130A, G/F, Fanling Centre, 33 San Wan Road, Fanling",
   "en": "Fanling Centre",
   "lat": 22.491435,
   "lng": 114.141214
@@ -467,6 +495,7 @@ const STORES = [
   "region": 2,
   "name": "元朗千色匯店",
   "address": "新界元朗教育路1號元朗千色匯2樓1號舖",
+  "addressEn": "Shop 1, 2/F, KOLOUR Yuen Long, 1 Kau Yuk Road, Yuen Long",
   "en": "KOLOUR Yuen Long",
   "lat": 22.443101,
   "lng": 114.028578
@@ -475,6 +504,7 @@ const STORES = [
   "region": 2,
   "name": "太和廣場店",
   "address": "新界大埔太和路12號太和廣場西翼2樓225-226號舖",
+  "addressEn": "Shops 225–226, 2/F, West Wing, Tai Wo Plaza, 12 Tai Wo Road, Tai Po",
   "en": "Tai Wo Plaza",
   "lat": 22.450983,
   "lng": 114.161384
@@ -483,6 +513,7 @@ const STORES = [
   "region": 2,
   "name": "沙田新城市廣場3期店",
   "address": "新界沙田沙田正街2-8號新城市廣場3期1樓A101號舖",
+  "addressEn": "Shop A101, 1/F, New Town Plaza Phase III, 2–8 Sha Tin Centre Street, Sha Tin",
   "en": "Sha Tin New Town Plaza III",
   "lat": 22.380016,
   "lng": 114.187731
@@ -491,6 +522,7 @@ const STORES = [
   "region": 2,
   "name": "青衣城1期店",
   "address": "新界青衣青敬路31-33號青衣城1期 2樓211號舖",
+  "addressEn": "Shop 211, 2/F, Maritime Square 1, 31–33 Tsing King Road, Tsing Yi",
   "en": "Maritime Square 1",
   "lat": 22.360527,
   "lng": 114.107124
@@ -499,6 +531,7 @@ const STORES = [
   "region": 2,
   "name": "屯門華都店",
   "address": "新界屯門屯利街1號華都大道3樓2C&2D號舖",
+  "addressEn": "Shops 2C & 2D, 3/F, Waldorf Avenue, 1 Tuen Lee Street, Tuen Mun",
   "en": "Tuen Mun Waldorf",
   "lat": 22.392304,
   "lng": 113.978214
@@ -507,6 +540,7 @@ const STORES = [
   "region": 2,
   "name": "禾輋店",
   "address": "新界沙田德厚街3號禾輋廣場2樓227號舖",
+  "addressEn": "Shop 227, 2/F, Wo Che Plaza, 3 Tak Hau Street, Sha Tin",
   "en": "Wo Che Plaza",
   "lat": 22.388366,
   "lng": 114.195361
@@ -515,6 +549,7 @@ const STORES = [
   "region": 2,
   "name": "將軍澳廣場店",
   "address": "新界西貢將軍澳唐德街1號將軍澳廣場2樓2012-2017號舖",
+  "addressEn": "Shops 2012–2017, 2/F, Tseung Kwan O Plaza, 1 Tong Tak Street, Tseung Kwan O",
   "en": "Tseung Kwan O Plaza",
   "lat": 22.309427,
   "lng": 114.262736
@@ -523,6 +558,7 @@ const STORES = [
   "region": 2,
   "name": "荃灣綠楊店",
   "address": "新界荃灣蕙荃路22-66綠楊坊2樓S20-23號",
+  "addressEn": "Shops S20–23, 2/F, Luk Yeung Galleria, 22–66 Wai Tsuen Road, Tsuen Wan",
   "en": "Tsuen Wan Luk Yeung Galleria",
   "lat": 22.373563,
   "lng": 114.119284
@@ -531,6 +567,7 @@ const STORES = [
   "region": 2,
   "name": "上水匯店",
   "address": "新界上水石湖墟龍琛路48號上水匯1樓103A, 103B & 104號舖",
+  "addressEn": "Shops 103A, 103B & 104, 1/F, Sheung Shui Spot, 48 Lung Sum Avenue, Shek Wu Hui, Sheung Shui",
   "en": "Sheung Shui Spot",
   "lat": 22.503704,
   "lng": 114.128295
@@ -539,6 +576,7 @@ const STORES = [
   "region": 2,
   "name": "屯門市廣場店",
   "address": "新界屯門屯順街1號屯門市廣場1期2樓2192號舖",
+  "addressEn": "Shop 2192, 2/F, Tuen Mun Town Plaza Phase 1, 1 Tuen Shun Street, Tuen Mun",
   "en": "Tuen Mun Town Plaza",
   "lat": 22.393494,
   "lng": 113.976833
@@ -547,6 +585,7 @@ const STORES = [
   "region": 2,
   "name": "大埔店",
   "address": "大埔安邦路8及10號大埔超級城B區1樓128號舖",
+  "addressEn": "Shop 128, 1/F, Zone B, Tai Po Mega Mall, 8 & 10 On Pong Road, Tai Po",
   "en": "Tai Po Mega Mall",
   "lat": 22.452085,
   "lng": 114.169856
@@ -555,6 +594,7 @@ const STORES = [
   "region": 2,
   "name": "坑口店",
   "address": "新界將軍澳常寧路2號TKO Gateway西翼1樓W101A號舖",
+  "addressEn": "Shop W101A, 1/F, West Wing, TKO Gateway, 2 Sheung Ning Road, Tseung Kwan O",
   "en": "Hang Hau TKO Gateway",
   "lat": 22.317797,
   "lng": 114.266526
@@ -563,6 +603,7 @@ const STORES = [
   "region": 2,
   "name": "葵芳店",
   "address": "新界葵芳興芳路223號新都會廣場1樓176-177號舖",
+  "addressEn": "Shops 176–177, 1/F, Metroplaza, 223 Hing Fong Road, Kwai Fong",
   "en": "Kwai Fong Metroplaza",
   "lat": 22.357961,
   "lng": 114.126892
@@ -571,6 +612,7 @@ const STORES = [
   "region": 2,
   "name": "天水圍T town店",
   "address": "新界天水圍天華路30號T Town South地下SG17號舖",
+  "addressEn": "Shop SG17, G/F, T Town South, 30 Tin Wah Road, Tin Shui Wai",
   "en": "Tin Shui Wai T Town",
   "lat": 22.46197,
   "lng": 113.997943
@@ -579,6 +621,7 @@ const STORES = [
   "region": 2,
   "name": "寶琳店",
   "address": "新界西貢將軍澳貿業路8號新都城三期2樓201-202號舖",
+  "addressEn": "Shops 201–202, 2/F, MCP Discovery, 8 Mau Yip Road, Tseung Kwan O",
   "en": "Po Lam MCP Discovery",
   "lat": 22.322917,
   "lng": 114.256997
@@ -587,6 +630,7 @@ const STORES = [
   "region": 2,
   "name": "荃灣廣場店",
   "address": "新界荃灣大壩街4-30號荃灣廣場第3層301-302號",
+  "addressEn": "Shops 301–302, Level 3, Tsuen Wan Plaza, 4–30 Tai Pa Street, Tsuen Wan",
   "en": "Tsuen Wan Plaza",
   "lat": 22.371374,
   "lng": 114.11141
@@ -595,6 +639,7 @@ const STORES = [
   "region": 2,
   "name": "元朗廣場店",
   "address": "新界元朗青山公路249-251號元朗廣場3樓341-348號舖",
+  "addressEn": "Shops 341–348, 3/F, Yuen Long Plaza, 249–251 Castle Peak Road, Yuen Long",
   "en": "Yuen Long Plaza",
   "lat": 22.445391,
   "lng": 114.024223
@@ -603,6 +648,7 @@ const STORES = [
   "region": 2,
   "name": "馬鞍山店",
   "address": "新界馬鞍山鞍祿街18號新港城中心四期3樓3231-32號舖",
+  "addressEn": "Shops 3231–32, 3/F, MOSTown Phase 4, 18 On Luk Street, Ma On Shan",
   "en": "Ma On Shan MOSTown",
   "lat": 22.425483,
   "lng": 114.230168
@@ -672,7 +718,7 @@ function renderBranches(){
   byId('googleTab').textContent=en?'Google Maps':'Google 地圖';
   byId('directions').textContent=en?'Route ↗':'導航 ↗';
   byId('branchName').textContent=storeName(branchId);
-  byId('branchAddress').textContent=s.address;
+  byId('branchAddress').textContent=en&&s.addressEn?s.addressEn:s.address;
   byId('directions').href='https://www.google.com/maps/dir/?api=1&destination='+s.lat+','+s.lng;
   if(mapMode==='google')showGoogle();
   else showBranches(false);
@@ -711,14 +757,14 @@ function showBranches(reset){
   if(!mapView){
     mapView=L.map(node,{minZoom:9,maxZoom:19,scrollWheelZoom:false,attributionControl:false,zoomAnimation:false});
     L.control.attribution({prefix:false}).addTo(mapView);
-    L.tileLayer(tiles+'basemap/WGS84/{z}/{x}/{y}.png',{attribution:'<a href="https://api.portal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noopener">© 地政總署 Lands Department</a>'}).addTo(mapView);
+    L.tileLayer(tiles+'basemap/WGS84/{z}/{x}/{y}.png',{attribution:'<a href="https://api.portal.hkmapservice.gov.hk/disclaimer" target="_blank" rel="noopener">'+(lang==='en'?'© Lands Department':'© 地政總署 Lands Department')+'</a>'}).addTo(mapView);
     const group=L.markerClusterGroup({animate:false,maxClusterRadius:27,disableClusteringAtZoom:17,showCoverageOnHover:false,
       iconCreateFunction:c=>L.divIcon({className:'branch-count',html:String(c.getChildCount()),iconSize:[30,30]})});
     const pin=L.divIcon({className:'branch-dot',iconSize:[19,19]});
     STORES.forEach((s,i)=>{
-      const marker=L.marker(s,{icon:pin,title:s.name+' · '+s.en,alt:s.name});
+      const marker=L.marker(s,{icon:pin,title:lang==='en'?s.en:s.name+' · '+s.en,alt:lang==='en'?s.en:s.name});
       marker.on('click',()=>{
-        if(S.queue){marker.bindPopup(storeName(i)+'<br>'+s.address).openPopup();return}
+        if(S.queue){marker.bindPopup(storeName(i)+'<br>'+(lang==='en'&&s.addressEn?s.addressEn:s.address)).openPopup();return}
         chooseBranch(i);
       });
       group.addLayer(marker);

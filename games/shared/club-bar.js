@@ -576,7 +576,7 @@ body.sr-stack .props-panel .prop-desc{display:block!important;margin-top:2px;fon
     '撤回': 'Undo', '配對': 'Match', '洗牌': 'Shuffle', '撤回已用完': 'No undos left', '托盤裡沒有壽司': 'The tray is empty', '已撤回一步': 'Undid one move',
     '配對已用完': 'No matches left', '沒有可配對的壽司': 'Nothing to match', '配對成功！': 'Matched!', '洗牌已用完': 'No shuffles left', '沒有可洗的牌': 'Nothing to shuffle',
     '已洗牌': 'Shuffled', '本關重新開始': 'Level restarted',
-    '胡鬧壽司': 'Sushi Kitchen Chaos', '寿司郎 Sushiro': 'Sushiro',
+    '金盘 · 可停留': 'Gold plate · safe to wait', '胡鬧壽司': 'Sushi Kitchen Chaos', '寿司郎 Sushiro': 'Sushiro',
     '移出三個': 'Move out 3', '打亂': 'Shuffle', '加一格': '+1 slot',
     '點沒被壓住的壽司放進托盤，': 'Tap any sushi that isn’t covered to move it into the tray. ',
     '托盤裡任意 3 個一樣就消除；托盤塞滿就輸了。': 'Any 3 of a kind in the tray clear; if the tray fills up, you lose.',
