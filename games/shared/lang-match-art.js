@@ -165,11 +165,18 @@
 
   window.langMatchIds=Object.keys(names);
   window.langMatchName=id=>names[id]||id;
+  const en={salmon:'Salmon',toro:'Tuna Belly',unagi:'Eel',tamago:'Tamago',ebi:'Shrimp',hotate:'Scallop',
+    tempura:'Tempura',uni:'Sea Urchin',ikura:'Salmon Roe',chawan:'Chawanmushi',ebifry:'Fried Prawn',
+    tako:'Takoyaki',crepe:'Mille Crêpe',pudding:'Pudding',ramen:'Ramen',matcha:'Matcha'};
+  const isEn=()=>{ try{ return (window.CLUB_LANG||localStorage.getItem('sushiro_club_lang'))==='en'; }catch(e){ return document.documentElement.lang==='en'; } };
+  window.langMatchNameEn=id=>en[id]||id;
   window.langMatchTile=id=>{
     const art=drawFood(id);
     if(!art)return null;
-    const n=names[id];
-    const fs=n.length>=5?8:10;
-    return '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="'+art+'" x="3" y="1" width="58" height="50" preserveAspectRatio="xMidYMid meet"/><text x="32" y="59" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#552a1b">'+n+'</text></svg>';
+    const E=isEn(), n=E?en[id]:names[id];
+    const fs=E?(n.length>8?8.5:10):(n.length>=5?8:10);
+    // 英文名較長時壓縮到牌寬內
+    const fit=E&&n.length*fs*0.58>58?' textLength="58" lengthAdjust="spacingAndGlyphs"':'';
+    return '<svg viewBox="0 0 64 64" aria-hidden="true"><image href="'+art+'" x="3" y="1" width="58" height="50" preserveAspectRatio="xMidYMid meet"/><text x="32" y="59" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#552a1b"'+fit+'>'+n+'</text></svg>';
   };
 })();

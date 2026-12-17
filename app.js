@@ -181,6 +181,8 @@ function toggleLang(){ lang = lang==='zh'?'en':'zh'; saveLang(); applyStaticI18n
 function applyStaticI18n(){
   document.documentElement.lang = lang==='zh'?'zh-Hant':'en';
   document.getElementById('langLabel').textContent = lang==='zh'?'繁':'EN';
+  { const tb=document.getElementById('tabbar'); if(tb) tb.setAttribute('aria-label', lang==='en'?'Main menu':'主選單');
+    const ss=document.getElementById('storeSel'); if(ss) ss.setAttribute('aria-label', lang==='en'?'Branch':'選擇分店'); }
   document.querySelectorAll('[data-i18n]').forEach(el=>{ const key=el.getAttribute('data-i18n');
     const copy=t(key);
     if(key==='hero.title'){
@@ -997,12 +999,12 @@ function renderBoard(){
   let list;
   if(boardType==='coins'){
     list=FAKE_NAMES.map((n,i)=>({name:lang==='en'?n[1]:n[0],lv:n[2],av:n[3],score:9800-i*870}));
-    list.push({name:S.name+t('board.me'),lv:Math.min(6,Math.floor(todayEarned()/2000)+1),av:lang==='en'?'ME':'我',score:todayEarned(),me:true});
+    list.push({name:(lang==='en'&&S.name==='我'?'Me':S.name+t('board.me')),lv:Math.min(6,Math.floor(todayEarned()/2000)+1),av:lang==='en'?'ME':'我',score:todayEarned(),me:true});
     list.sort((a,b)=>b.score-a.score);
   } else {
     const ids=Object.keys(S.best);
     list=FAKE_NAMES.slice(0,5).map((n,i)=>({name:lang==='en'?n[1]:n[0],lv:n[2],av:n[3],score:820-i*90}));
-    if(ids.length){const b=Math.max(...ids.map(k=>S.best[k]));list.push({name:S.name+t('board.me'),lv:3,av:lang==='en'?'ME':'我',score:b,me:true});}
+    if(ids.length){const b=Math.max(...ids.map(k=>S.best[k]));list.push({name:(lang==='en'&&S.name==='我'?'Me':S.name+t('board.me')),lv:3,av:lang==='en'?'ME':'我',score:b,me:true});}
     list.sort((a,b)=>b.score-a.score);
   }
   document.getElementById('boardList').innerHTML=list.map((p,i)=>

@@ -501,6 +501,9 @@ body.sr-stack .props-panel .prop-desc{display:block!important;margin-top:2px;fon
   rule(/(\d+) 秒內完成 (\d+) 位顧客的全單，營業額達 (\d+) 即可拿三星。/g, 'Serve $2 guests’ full orders within $1 s and reach $3 in sales for three stars.');
   rule(/第 ?(\d+) ?關解鎖/g, 'Unlocks at level $1');
   rule(/開始第 ?(\d+) ?關/g, 'Start level $1');
+  rule(/炸彈扣了 ?(\d+) ?秒。?/g, 'The bomb cost you $1 s.');
+  rule(/第 ?(\d+) ?\/ ?(\d+) ?[關关]/g, 'Level $1/$2');
+  rule(/^已移出 (\d+) 個，點一下可放回托盤$/g, 'Moved $1 out. Tap them to put them back in the tray');
   rule(/第 ?(\d+) ?[關关]/g, 'Level $1');
   rule(/第 ?(\d+) ?章/g, 'Chapter $1');
   rule(/第 ?(\d+) ?批/g, 'Wave $1');
@@ -573,6 +576,20 @@ body.sr-stack .props-panel .prop-desc{display:block!important;margin-top:2px;fon
     '撤回': 'Undo', '配對': 'Match', '洗牌': 'Shuffle', '撤回已用完': 'No undos left', '托盤裡沒有壽司': 'The tray is empty', '已撤回一步': 'Undid one move',
     '配對已用完': 'No matches left', '沒有可配對的壽司': 'Nothing to match', '配對成功！': 'Matched!', '洗牌已用完': 'No shuffles left', '沒有可洗的牌': 'Nothing to shuffle',
     '已洗牌': 'Shuffled', '本關重新開始': 'Level restarted',
+    '胡鬧壽司': 'Sushi Kitchen Chaos', '寿司郎 Sushiro': 'Sushiro',
+    '移出三個': 'Move out 3', '打亂': 'Shuffle', '加一格': '+1 slot',
+    '點沒被壓住的壽司放進托盤，': 'Tap any sushi that isn’t covered to move it into the tray. ',
+    '托盤裡任意 3 個一樣就消除；托盤塞滿就輸了。': 'Any 3 of a kind in the tray clear; if the tray fills up, you lose.',
+    '共 5 關，一關比一關難，記得善用道具！': '5 levels, each a bit harder than the last. Use your tools wisely!',
+    '用道具繼續': 'Continue with a tool', '選一個道具救場！': 'Pick a tool to save the round!', '托盤滿了，用道具吧！': 'Tray full. Use a tool!',
+    '還有道具可以用，要繼續嗎？': 'You still have tools left. Keep going?',
+    '五關全部通關，你是壽司郎達人！': 'All 5 levels cleared. You’re a Sushiro master!', '熱身完畢！下一關開始有點挑戰。': 'Warm-up done! The next level gets a little tougher.',
+    '全部通關！': 'All clear!', '從第 1 關再玩': 'Play again from level 1',
+    '這個道具用完了': 'This tool is used up', '移出區還有壽司': 'There’s still sushi in the move-out area', '沒有可撤回的步驟': 'Nothing to undo',
+    '已撤回上一步': 'Undid the last move', '沒有可打亂的壽司': 'Nothing to shuffle', '已打亂順序': 'Shuffled', '已經加過了': 'Already added',
+    '托盤多了一格！': 'The tray got one more slot!',
+    '吞拿魚腩': 'Tuna Belly', '帆立貝': 'Scallop', '海膽': 'Sea Urchin', '三文魚籽': 'Salmon Roe', '茶碗蒸': 'Chawanmushi',
+    '炸蝦': 'Fried Prawn', '章魚燒': 'Takoyaki', '千層蛋糕': 'Mille Crêpe', '布丁': 'Pudding', '拉麵': 'Ramen', '抹茶': 'Matcha',
 
     // 6 壽司跳一跳
     '寿司跳盘挑战': 'Sushi Plate Hop', '按住蓄力，松开跳向下一盘。跳中盘心，连击加分！': 'Hold to charge, release to hop to the next plate. Land dead centre for combo points!',

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script src="../shared/club-bar.js?v=20261216a" data-game="4"></script>
+<script src="../shared/club-bar.js?v=20261217a" data-game="4"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#8b5e3c">
@@ -427,7 +427,7 @@
     </div>
   </div>
 </div>
-<script src="../shared/lang-match-art.js?v=food-9"></script>
+<script src="../shared/lang-match-art.js?v=food-10"></script>
 <script>
 /* =========================================================
    郎了個郎 — 羊了個羊式規整疊放
@@ -1008,6 +1008,16 @@ document.getElementById('btnSound').addEventListener('click', e=>{
 let rt;
 const relayout = ()=>{ clearTimeout(rt); rt = setTimeout(()=>{ if (Game.cards.length) layoutBoard(); }, 60); };
 window.addEventListener('resize', relayout);
+/* 切換中 / EN 時，牌面名稱跟著換 */
+let tileLang = document.documentElement.lang;
+window.addEventListener('resize', ()=>{
+  const L = (()=>{ try{ return localStorage.getItem('sushiro_club_lang')||''; }catch(e){ return ''; } })();
+  if (L === tileLang) return; tileLang = L;
+  (Game.cards||[]).forEach(c=>{ if (c.el) c.el.innerHTML = TILE(c.type); });
+  if (typeof refreshBoard === 'function' && Game.cards) refreshBoard();
+  if (typeof renderTray === 'function') renderTray();
+  if (typeof renderHold === 'function') renderHold();
+});
 if (window.ResizeObserver) new ResizeObserver(relayout).observe(stageEl);
 
 document.getElementById('startGoose').innerHTML = TILE('salmon');
