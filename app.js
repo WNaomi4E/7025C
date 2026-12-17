@@ -696,6 +696,10 @@ let branchId=STORES.findIndex(s=>[s.name,s.en].includes(S.queue?.store));
 if(branchId<0)branchId=20;
 let mapView,labels,mapLang,selectedPin,mapMode='all',lastBranch=-1;
 const byId=id=>document.getElementById(id);
+/* 遊戲印章：中文模式用單字，英文模式用線條圖示 */
+const GICON_EN={"sushi-hop": "<path d=\"M5 16c2-8 12-8 14 0\"/><path d=\"M15.5 14.5l3.5 1.5 1-3.6\"/><path d=\"M2 20h6M16 20h6\"/>", "catchplate": "<rect x=\"3\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/><rect x=\"15\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\"/>", "merge": "<circle cx=\"8\" cy=\"12\" r=\"4\"/><circle cx=\"16\" cy=\"12\" r=\"4\"/>", "master": "<path d=\"M4 10h16l-1.5-5h-13z\"/><path d=\"M5 10v9h14v-9\"/><path d=\"M10 19v-5h4v5\"/>", "catch": "<path d=\"M6 3l7 13\"/><path d=\"M11 3l3 13\"/><ellipse cx=\"14\" cy=\"18\" rx=\"5\" ry=\"2.5\"/>", "kitchen": "<path d=\"M7 14a4 4 0 1 1 2-7.5 4 4 0 0 1 6 0A4 4 0 1 1 17 14\"/><path d=\"M7 14v5h10v-5\"/>", "wasabi": "<path d=\"M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z\"/>", "carousel": "<path d=\"M20 12a8 8 0 0 1-14 5.3\"/><path d=\"M4 12a8 8 0 0 1 14-5.3\"/><path d=\"M18 3v4h-4\"/><path d=\"M6 21v-4h4\"/>", "checkout": "<ellipse cx=\"12\" cy=\"7\" rx=\"8\" ry=\"2.5\"/><path d=\"M4 7v3c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5V7\"/><path d=\"M4 12v3c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-3\"/>"};
+function gicon(g){ if(lang!=='en'||!GICON_EN[g.id]) return g.icon;
+  return '<svg viewBox="0 0 24 24" width="1.3em" height="1.3em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:auto">'+GICON_EN[g.id]+'</svg>'; }
 function storeName(i){return lang==='en'?STORES[i].en:STORES[i].name}
 function queueName(q){return STORES[q.branchId]?storeName(q.branchId):q.store}
 function renderBranches(){
@@ -1001,7 +1005,7 @@ function renderHome(){
     box.innerHTML = `<div class="empty"><svg class="glyph" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg><div><strong>${t('queue.title')}</strong><p>${t('home.noTicket')}</p></div><button class="btn-primary"  onclick="go('queue')">${t('home.takeNow')}<svg class="glyph" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg></button></div>`;
   }
   document.getElementById('homeGames').innerHTML = GAMES.slice(0,5).map(g=>
-    `<button class="mini" onclick="openGame('${g.id}')"><div class="mini-cover ${g.coverClass||''}" style="background-image:url(${g.img})"><span class="gico" style="background:linear-gradient(135deg,${g.c1},${g.c2})">${g.icon}</span></div><div class="mini-b"><div class="gn">${splitName(gname(g)).base}</div><div class="gd">${splitName(gname(g)).tag?`<i>${splitName(gname(g)).tag}</i>`:''}${t('game.best')} ${S.best[g.id]||0}</div></div></button>`).join('');
+    `<button class="mini" onclick="openGame('${g.id}')"><div class="mini-cover ${g.coverClass||''}" style="background-image:url(${g.img})"><span class="gico" style="background:linear-gradient(135deg,${g.c1},${g.c2})">${gicon(g)}</span></div><div class="mini-b"><div class="gn">${splitName(gname(g)).base}</div><div class="gd">${splitName(gname(g)).tag?`<i>${splitName(gname(g)).tag}</i>`:''}${t('game.best')} ${S.best[g.id]||0}</div></div></button>`).join('');
   document.getElementById('homeLog').innerHTML = S.log.length? S.log.slice(0,4).map(logRow).join('') : `<div class="log-row"><div class="log-tx"><b>${t('home.noLog')}</b><span>${t('home.noLogSub')}</span></div></div>`;
 }
 function logRow(l){
@@ -1011,7 +1015,7 @@ function logRow(l){
   }
   const g=GAMES.find(x=>x.id===(l.g==='stack'?'catchplate':l.g))||GAMES[0];
   const d=new Date(l.t);
-  return `<div class="log-row"><div class="log-ico" style="color:${g.c2}">${g.icon}</div><div class="log-tx"><b>${gname(g)}${typeof l.score==='number'?` · ${l.score} ${lang==='en'?'pts':'分'}`:''}</b><span>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span></div><div class="log-amt">+${l.coins}</div></div>`;
+  return `<div class="log-row"><div class="log-ico" style="color:${g.c2}">${gicon(g)}</div><div class="log-tx"><b>${gname(g)}${typeof l.score==='number'?` · ${l.score} ${lang==='en'?'pts':'分'}`:''}</b><span>${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span></div><div class="log-amt">+${l.coins}</div></div>`;
 }
 function renderQueue(){
   const take=document.getElementById('takeBox'), qbox=document.getElementById('queueBox');
@@ -1037,7 +1041,7 @@ function splitName(n){ const m=n.match(/^(.*?)\s*[（(](.+)[）)]\s*$/); return 
 function renderGames(){
   document.getElementById('gameGrid').innerHTML=GAMES.map(g=>
     `<button class="gcard" onclick="openGame('${g.id}')">
-      <div class="gcover" style="background:linear-gradient(135deg,${g.c1},${g.c2})"><div class="gcover-photo ${g.coverClass||''}" style="background-image:url(${g.img})" aria-hidden="true"></div><div class="gcover-shade"></div><span class="badge">${lang==='en'?g.tag.split('/')[1]||g.tag:g.tag.split('/')[0]}</span><span class="gc-icon">${g.icon}</span></div>
+      <div class="gcover" style="background:linear-gradient(135deg,${g.c1},${g.c2})"><div class="gcover-photo ${g.coverClass||''}" style="background-image:url(${g.img})" aria-hidden="true"></div><div class="gcover-shade"></div><span class="badge">${lang==='en'?g.tag.split('/')[1]||g.tag:g.tag.split('/')[0]}</span><span class="gc-icon">${gicon(g)}</span></div>
       <div class="ginfo"><b>${splitName(gname(g)).base}${splitName(gname(g)).tag?`<i class="gtag">${splitName(gname(g)).tag}</i>`:''}</b><span>${gdesc(g)}</span><div class="gbest">${t('game.best')} ${S.best[g.id]||0} · ${splitName(g.en).base}</div></div>
     </button>`).join('');
 }
